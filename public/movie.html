@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ffilmes Cinema</title>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="header-mount"></div>
+<div id="detail-mount">
+  <p style="padding:140px 48px; text-align:center; color:var(--text-dim);">Carregando...</p>
+</div>
+
+<footer>© 2026 Ffilmes Cinema.</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/header.js"></script>
+<script>
+const id = new URLSearchParams(window.location.search).get('id');
+
+async function load() {
+  const user = await renderHeader('home');
+  const mount = document.getElementById('detail-mount');
+
+  let item;
+  try {
+    item = await API.get('/titles/' + id);
+  } catch (err) {
+    mount.innerHTML = `<div class="empty-state"><h3>Título não encontrado</h3><a href="/" class="btn btn-primary" style="margin-top:16px;">Voltar ao catálogo</a></div>`;
+    return;
+  }
+
+  const hasVideo = !!item.video_url;
+
+  mount.innerHTML = `
+    <section class="detail-hero" style="background-image:url('${item.banner_url || item.poster_url}')">
+      <div class="detail-body">
+        <div class="detail-poster"><img src="${item.poster_url}" alt="${escapeHtml(item.title)}"></div>
+        <div class="detail-info">
+          <h1 class="detail-title">${escapeHtml(item.title)}</h1>
+          <div class="detail-meta">
+            <span class="rating">★ ${(item.rating || 0).toFixed(1)}</span>
+            <span class="pill">${item.type === 'movie' ? 'Filme' : 'Série'}</span>
+            <span>${item.year || ''}</span>
+            <span>${escapeHtml(item.duration || '')}</span>
+            <span class="pill">${escapeHtml(item.genre || '')}</span>
+          </div>
+          <p class="detail-synopsis">${escapeHtml(item.synopsis || 'Sinopse não disponível.')}</p>
+          <div class="detail-actions">
+            <button class="btn btn-primary btn-lg" id="play-btn">▶ Assistir agora</button>
+            ${user ? `<button class="btn btn-primary btn-lg" id="fav-btn">＋ Minha lista</button>` : `<a href="/login.html" class="btn btn-primary btn-lg">Entrar para assistir</a>`}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    ${user ? `
+    <div class="player-block">
+      <div class="player-frame">
+        ${hasVideo
+          ? `<video controls style="width:100%;height:100%;border-radius:6px;" src="${item.video_url}"></video>`
+          : `<div>🎬 Nenhuma fonte de vídeo cadastrada para este título ainda.<br><span style="font-size:12px;">O administrador pode adicionar o link no painel admin.</span></div>`}
+      </div>
+    </div>` : ''}
+
+    ${item.type === 'series' ? renderEpisodes(item, user) : ''}
+  `;
+
+  document.getElementById('play-btn')?.addEventListener('click', () => showToast('Reprodução em breve.'));
+
+  if (user) {
+    document.getElementById('fav-btn')?.addEventListener('click', async () => {
+      try { await API.post(`/titles/${id}/favorite`); showToast('Adicionado à sua lista!'); }
+      catch (e) { showToast(e.message); }
+    });
+  }
+
+  if (item.type === 'series' && user) {
+    document.querySelectorAll('.episode-item').forEach(el => {
+      el.addEventListener('click', () => {
+        const url = el.dataset.video;
+        const frame = document.querySelector('.player-frame');
+        if (url) {
+          frame.innerHTML = `<video controls autoplay style="width:100%;height:100%;border-radius:6px;" src="${url}"></video>`;
+          document.querySelector('.player-block').scrollIntoView({ behavior: 'smooth' });
+        } else {
+          showToast('Vídeo deste episódio ainda não cadastrado.');
+        }
+      });
+    });
+  }
+}
+
+function renderEpisodes(item, user) {
+  const seasons = [...new Set((item.episodes || []).map(e => e.season))];
+  if (seasons.length === 0) {
+    return `<div class="section-block"><h2 class="row-title" style="margin-bottom:16px;">Episódios</h2><p style="color:var(--text-dim);">Nenhum episódio cadastrado ainda.</p></div>`;
+  }
+  return `
+    <div class="section-block">
+      <h2 class="row-title" style="margin-bottom:16px;">Episódios</h2>
+      ${seasons.map(s => `
+        <h4 style="color:var(--text-dim); font-size:13px; margin:16px 0 8px; text-transform:uppercase; letter-spacing:.5px;">Temporada ${s}</h4>
+        ${item.episodes.filter(e => e.season === s).map(ep => `
+          <div class="episode-item" ${user ? `data-video="${ep.video_url || ''}"` : ''}>
+            <div style="display:flex; align-items:center;"><span class="ep-num">${ep.episode}</span><span>${escapeHtml(ep.name || 'Episódio ' + ep.episode)}</span></div>
+            <span style="color:var(--text-dim); font-size:12px;">${user ? '▶ Assistir' : '🔒 Login necessário'}</span>
+          </div>
+        `).join('')}
+      `).join('')}
+    </div>
+  `;
+}
+
+load();
+</script>
+</body>
+</html>

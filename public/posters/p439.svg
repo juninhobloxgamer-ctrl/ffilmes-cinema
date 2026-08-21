@@ -1,0 +1,36 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%" gradientTransform="rotate(167 .5 .5)">
+      <stop offset="0%" stop-color="#0a1414"/>
+      <stop offset="60%" stop-color="#12595c" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#0a1414"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="#0a1414"/>
+  <rect width="400" height="600" fill="url(#g)"/>
+  <rect x="-128.97916029112335" y="-50" width="26" height="700" transform="rotate(18 -128.97916029112335 300)" fill="#1fb6bf" opacity="0.06"/><rect x="-62.74694264190918" y="-50" width="26" height="700" transform="rotate(18 -62.74694264190918 300)" fill="#1fb6bf" opacity="0.06"/><rect x="2.135117186359239" y="-50" width="26" height="700" transform="rotate(18 2.135117186359239 300)" fill="#1fb6bf" opacity="0.06"/><rect x="74.91469094987464" y="-50" width="26" height="700" transform="rotate(18 74.91469094987464 300)" fill="#1fb6bf" opacity="0.06"/><rect x="141.2109125975621" y="-50" width="26" height="700" transform="rotate(18 141.2109125975621 300)" fill="#1fb6bf" opacity="0.06"/><rect x="221.8081742728205" y="-50" width="26" height="700" transform="rotate(18 221.8081742728205 300)" fill="#1fb6bf" opacity="0.06"/><rect x="299.98506740665533" y="-50" width="26" height="700" transform="rotate(18 299.98506740665533 300)" fill="#1fb6bf" opacity="0.06"/><rect x="359.02790376825993" y="-50" width="26" height="700" transform="rotate(18 359.02790376825993 300)" fill="#1fb6bf" opacity="0.06"/><rect x="431.97871901279194" y="-50" width="26" height="700" transform="rotate(18 431.97871901279194 300)" fill="#1fb6bf" opacity="0.06"/><rect x="496.3305107656219" y="-50" width="26" height="700" transform="rotate(18 496.3305107656219 300)" fill="#1fb6bf" opacity="0.06"/><rect x="576.894544788538" y="-50" width="26" height="700" transform="rotate(18 576.894544788538 300)" fill="#1fb6bf" opacity="0.06"/><rect x="636.6142852572857" y="-50" width="26" height="700" transform="rotate(18 636.6142852572857 300)" fill="#1fb6bf" opacity="0.06"/>
+  <rect width="400" height="600" fill="url(#fade)"/>
+
+  <!-- perfuração de filme (assinatura da marca) -->
+  <g fill="#0a1414" opacity="0.9">
+    <circle cx="12" cy="10" r="4.2"/><circle cx="36" cy="10" r="4.2"/><circle cx="60" cy="10" r="4.2"/><circle cx="84" cy="10" r="4.2"/><circle cx="108" cy="10" r="4.2"/><circle cx="132" cy="10" r="4.2"/><circle cx="156" cy="10" r="4.2"/><circle cx="180" cy="10" r="4.2"/><circle cx="204" cy="10" r="4.2"/><circle cx="228" cy="10" r="4.2"/><circle cx="252" cy="10" r="4.2"/><circle cx="276" cy="10" r="4.2"/><circle cx="300" cy="10" r="4.2"/><circle cx="324" cy="10" r="4.2"/><circle cx="348" cy="10" r="4.2"/><circle cx="372" cy="10" r="4.2"/>
+  </g>
+  <rect x="0" y="0" width="400" height="18" fill="#1fb6bf" opacity="0.9"/>
+  <g fill="#0a1414">
+    <circle cx="12" cy="9" r="4.2"/><circle cx="36" cy="9" r="4.2"/><circle cx="60" cy="9" r="4.2"/><circle cx="84" cy="9" r="4.2"/><circle cx="108" cy="9" r="4.2"/><circle cx="132" cy="9" r="4.2"/><circle cx="156" cy="9" r="4.2"/><circle cx="180" cy="9" r="4.2"/><circle cx="204" cy="9" r="4.2"/><circle cx="228" cy="9" r="4.2"/><circle cx="252" cy="9" r="4.2"/><circle cx="276" cy="9" r="4.2"/><circle cx="300" cy="9" r="4.2"/><circle cx="324" cy="9" r="4.2"/><circle cx="348" cy="9" r="4.2"/><circle cx="372" cy="9" r="4.2"/>
+  </g>
+
+  <text x="16" y="38" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#1fb6bf">FILME</text>
+  <text x="384" y="38" text-anchor="end" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#e8b84b">★ 7.1</text>
+
+  <text x="20" y="420" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">O ÚLTIMO ILUSÃO</text>
+  <text x="20" y="462" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">ALÉM DE ILHA</text>
+  <text x="20" y="504" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">NEGRA</text>
+  <text x="20" y="580" font-family="Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#1fb6bf">SUSPENSE</text>
+</svg>

@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.db
+*.sqlite
+data/
+.DS_Store
+public/posters/*.jpg
+public/posters/*.png
+public/posters/*.jpeg
+public/downloads/
+img/*.png
+img/*.jpg

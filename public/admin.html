@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Admin — Ffilmes Cinema</title>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="header-mount"></div>
+
+<main class="admin-wrap" id="admin-wrap" style="display:none;">
+  <div class="admin-head">
+    <h1 class="admin-title">Painel Administrativo</h1>
+  </div>
+
+  <div class="stat-row" id="stats"></div>
+
+  <div class="admin-grid">
+    <div class="panel">
+      <h3 id="form-title">Adicionar título</h3>
+      <form id="title-form">
+        <input type="hidden" id="edit-id">
+        <div class="field">
+          <label>Tipo</label>
+          <select id="f-type">
+            <option value="movie">Filme</option>
+            <option value="series">Série</option>
+          </select>
+        </div>
+        <div class="field"><label>Título</label><input id="f-title" required></div>
+        <div class="field"><label>Sinopse</label><textarea id="f-synopsis" rows="3"></textarea></div>
+        <div class="field"><label>Ano</label><input id="f-year" type="number"></div>
+        <div class="field"><label>Gênero</label><input id="f-genre" placeholder="Ação, Drama..."></div>
+        <div class="field"><label>Nota (0-10)</label><input id="f-rating" type="number" step="0.1" min="0" max="10"></div>
+        <div class="field"><label>Duração / Temporadas</label><input id="f-duration" placeholder="2h10min ou 3 temporadas"></div>
+        <div class="field"><label>URL do pôster</label><input id="f-poster"></div>
+        <div class="field"><label>URL do banner</label><input id="f-banner"></div>
+        <div class="field"><label>URL do vídeo (fonte licenciada)</label><input id="f-video" placeholder="https://..."></div>
+        <div class="field" style="display:flex; align-items:center; gap:8px;">
+          <input type="checkbox" id="f-featured" style="width:auto;">
+          <label style="margin:0;">Destacar na página inicial</label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Salvar título</button>
+        <button type="button" class="btn btn-ghost btn-block" id="cancel-edit" style="display:none; margin-top:8px;">Cancelar edição</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>Catálogo (<span id="count">0</span>)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Título</th><th>Tipo</th><th>Ano</th><th>Gênero</th><th>Nota</th><th>Ações</th></tr></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:28px;" id="episodes-panel" hidden>
+    <h3>Episódios de <span id="ep-series-name"></span></h3>
+    <form id="episode-form" style="display:flex; gap:10px; align-items:end; margin-bottom:18px; flex-wrap:wrap;">
+      <div class="field" style="margin:0;"><label>Temporada</label><input id="ep-season" type="number" min="1" value="1" style="width:90px;"></div>
+      <div class="field" style="margin:0;"><label>Episódio</label><input id="ep-num" type="number" min="1" value="1" style="width:90px;"></div>
+      <div class="field" style="margin:0; flex:1;"><label>Nome</label><input id="ep-name" placeholder="Nome do episódio"></div>
+      <div class="field" style="margin:0; flex:1;"><label>URL do vídeo</label><input id="ep-video" placeholder="https://..."></div>
+      <button class="btn btn-primary" type="submit">Adicionar</button>
+    </form>
+    <div id="episodes-list"></div>
+  </div>
+
+  <div class="panel" style="margin-top:28px;" id="users-panel">
+    <h3>Usuários Cadastrados (<span id="users-count">0</span>)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Função</th><th>Senha</th><th>Ações</th></tr></thead>
+        <tbody id="users-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/header.js"></script>
+<script>
+let catalog = [];
+let usersList = [];
+let editingEpisodesFor = null;
+
+async function init() {
+  const user = await renderHeader('admin');
+  if (!user || user.role !== 'admin') {
+    showToast('Acesso restrito ao administrador.');
+    setTimeout(() => window.location.href = '/', 1200);
+    return;
+  }
+  document.getElementById('admin-wrap').style.display = 'block';
+  await Promise.all([loadCatalog(), loadUsers()]);
+}
+
+async function loadCatalog() {
+  catalog = await API.get('/titles');
+  renderStats();
+  renderTable();
+}
+
+async function loadUsers() {
+  try {
+    usersList = await API.get('/auth/users');
+    renderStats();
+    renderUsersTable();
+  } catch (err) {
+    console.error('Erro ao carregar usuários:', err);
+  }
+}
+
+function renderUsersTable() {
+  document.getElementById('users-count').textContent = usersList.length;
+  document.getElementById('users-table-body').innerHTML = usersList.map(u => `
+    <tr>
+      <td>${u.id}</td>
+      <td>${escapeHtml(u.name)}</td>
+      <td>${escapeHtml(u.email)}</td>
+      <td><span class="pill">${u.role === 'admin' ? 'Administrador' : 'Usuário'}</span></td>
+      <td><code style="background:var(--bg-card); padding:3px 8px; border-radius:4px; font-size:11px; color:var(--text-dim); max-width:120px; display:inline-block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(u.password_hash)}">${escapeHtml(u.password_hash || '-')}</code></td>
+      <td>
+        <button class="icon-btn" onclick="resetUserPassword(${u.id}, '${escapeHtml(u.name)}')">Alterar Senha</button>
+      </td>
+    </tr>
+  `).join('') || `<tr><td colspan="6" style="color:var(--text-dim);">Nenhum usuário cadastrado.</td></tr>`;
+}
+
+window.resetUserPassword = async (userId, name) => {
+  const newPassword = prompt(`Digite a nova senha para o usuário "${name}":`);
+  if (!newPassword) return;
+  if (newPassword.length < 6) {
+    showToast('A nova senha precisa ter pelo menos 6 caracteres.');
+    return;
+  }
+  try {
+    await API.post(`/auth/users/${userId}/reset-password`, { newPassword });
+    showToast(`Senha de ${name} alterada com sucesso!`);
+    await loadUsers();
+  } catch (err) {
+    showToast(err.message || 'Erro ao alterar senha.');
+  }
+};
+
+function renderStats() {
+  const movies = catalog.filter(i => i.type === 'movie').length;
+  const series = catalog.filter(i => i.type === 'series').length;
+  document.getElementById('stats').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${catalog.length}</div><div class="stat-label">Títulos totais</div></div>
+    <div class="stat-card"><div class="stat-num">${movies}</div><div class="stat-label">Filmes</div></div>
+    <div class="stat-card"><div class="stat-num">${series}</div><div class="stat-label">Séries</div></div>
+    <div class="stat-card"><div class="stat-num">${usersList.length}</div><div class="stat-label">Usuários Cadastrados</div></div>
+  `;
+}
+
+function renderTable() {
+  document.getElementById('count').textContent = catalog.length;
+  document.getElementById('table-body').innerHTML = catalog.map(item => `
+    <tr>
+      <td>${escapeHtml(item.title)}</td>
+      <td>${item.type === 'movie' ? 'Filme' : 'Série'}</td>
+      <td>${item.year || '-'}</td>
+      <td>${escapeHtml(item.genre || '-')}</td>
+      <td>${(item.rating || 0).toFixed(1)}</td>
+      <td class="row-actions">
+        <button class="icon-btn" onclick="editItem(${item.id})">Editar</button>
+        ${item.type === 'series' ? `<button class="icon-btn" onclick="manageEpisodes(${item.id})">Episódios</button>` : ''}
+        <button class="icon-btn danger" onclick="deleteItem(${item.id})">Excluir</button>
+      </td>
+    </tr>
+  `).join('') || `<tr><td colspan="6" style="color:var(--text-dim);">Nenhum título cadastrado ainda.</td></tr>`;
+}
+
+function fillForm(item) {
+  document.getElementById('edit-id').value = item.id;
+  document.getElementById('f-type').value = item.type;
+  document.getElementById('f-title').value = item.title;
+  document.getElementById('f-synopsis').value = item.synopsis || '';
+  document.getElementById('f-year').value = item.year || '';
+  document.getElementById('f-genre').value = item.genre || '';
+  document.getElementById('f-rating').value = item.rating || '';
+  document.getElementById('f-duration').value = item.duration || '';
+  document.getElementById('f-poster').value = item.poster_url || '';
+  document.getElementById('f-banner').value = item.banner_url || '';
+  document.getElementById('f-video').value = item.video_url || '';
+  document.getElementById('f-featured').checked = !!item.featured;
+  document.getElementById('form-title').textContent = 'Editar título';
+  document.getElementById('submit-btn').textContent = 'Atualizar título';
+  document.getElementById('cancel-edit').style.display = 'block';
+}
+
+function resetForm() {
+  document.getElementById('title-form').reset();
+  document.getElementById('edit-id').value = '';
+  document.getElementById('form-title').textContent = 'Adicionar título';
+  document.getElementById('submit-btn').textContent = 'Salvar título';
+  document.getElementById('cancel-edit').style.display = 'none';
+}
+
+window.editItem = (id) => {
+  const item = catalog.find(i => i.id === id);
+  if (item) { fillForm(item); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+};
+
+window.deleteItem = async (id) => {
+  if (!confirm('Excluir este título permanentemente?')) return;
+  try {
+    await API.del('/titles/' + id);
+    showToast('Título excluído.');
+    await loadCatalog();
+  } catch (e) { showToast(e.message); }
+};
+
+window.manageEpisodes = async (id) => {
+  editingEpisodesFor = id;
+  const item = catalog.find(i => i.id === id);
+  document.getElementById('episodes-panel').hidden = false;
+  document.getElementById('ep-series-name').textContent = item.title;
+  await loadEpisodes();
+  document.getElementById('episodes-panel').scrollIntoView({ behavior: 'smooth' });
+};
+
+async function loadEpisodes() {
+  const full = await API.get('/titles/' + editingEpisodesFor);
+  const list = document.getElementById('episodes-list');
+  const eps = full.episodes || [];
+  if (eps.length === 0) {
+    list.innerHTML = `<p style="color:var(--text-dim); font-size:13px;">Nenhum episódio cadastrado.</p>`;
+    return;
+  }
+  list.innerHTML = eps.map(ep => `
+    <div class="episode-item">
+      <div><span class="ep-num">T${ep.season}E${ep.episode}</span><span>${escapeHtml(ep.name || '')}</span></div>
+      <button class="icon-btn danger" onclick="deleteEpisode(${ep.id})">Excluir</button>
+    </div>
+  `).join('');
+}
+
+window.deleteEpisode = async (epId) => {
+  await API.del('/titles/episodes/' + epId);
+  showToast('Episódio removido.');
+  await loadEpisodes();
+};
+
+document.getElementById('episode-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    await API.post(`/titles/${editingEpisodesFor}/episodes`, {
+      season: Number(document.getElementById('ep-season').value),
+      episode: Number(document.getElementById('ep-num').value),
+      name: document.getElementById('ep-name').value,
+      video_url: document.getElementById('ep-video').value,
+    });
+    e.target.reset();
+    document.getElementById('ep-season').value = 1;
+    document.getElementById('ep-num').value = 1;
+    showToast('Episódio adicionado.');
+    await loadEpisodes();
+  } catch (err) { showToast(err.message); }
+});
+
+document.getElementById('cancel-edit').addEventListener('click', resetForm);
+
+document.getElementById('title-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = document.getElementById('edit-id').value;
+  const payload = {
+    type: document.getElementById('f-type').value,
+    title: document.getElementById('f-title').value,
+    synopsis: document.getElementById('f-synopsis').value,
+    year: Number(document.getElementById('f-year').value) || null,
+    genre: document.getElementById('f-genre').value,
+    rating: Number(document.getElementById('f-rating').value) || 0,
+    duration: document.getElementById('f-duration').value,
+    poster_url: document.getElementById('f-poster').value,
+    banner_url: document.getElementById('f-banner').value,
+    video_url: document.getElementById('f-video').value,
+    featured: document.getElementById('f-featured').checked,
+  };
+  try {
+    if (id) {
+      await API.put('/titles/' + id, payload);
+      showToast('Título atualizado.');
+    } else {
+      await API.post('/titles', payload);
+      showToast('Título adicionado.');
+    }
+    resetForm();
+    await loadCatalog();
+  } catch (err) { showToast(err.message); }
+});
+
+init();
+</script>
+</body>
+</html>

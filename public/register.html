@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criar conta — Ffilmes Cinema</title>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  .step { display: none; }
+  .step.active { display: block; }
+
+  .password-wrapper { position: relative; }
+  .toggle-pass {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: var(--text-dim); font-size: 13px;
+    cursor: pointer; padding: 4px;
+  }
+  .toggle-pass:hover { color: var(--text); }
+
+  .password-strength {
+    display: flex; gap: 4px; margin-top: 8px;
+  }
+  .strength-bar {
+    flex: 1; height: 4px; border-radius: 2px;
+    background: var(--border); transition: background .3s;
+  }
+  .strength-bar.weak { background: #ff4d4d; }
+  .strength-bar.medium { background: #ffaa00; }
+  .strength-bar.strong { background: #22c55e; }
+
+  .strength-label {
+    font-size: 11px; margin-top: 4px; color: var(--text-dim);
+  }
+
+  .match-status {
+    font-size: 12px; margin-top: 5px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .match-status.ok { color: #22c55e; }
+  .match-status.mismatch { color: var(--garnet-bright); }
+
+  /* Código de verificação */
+  .code-inputs {
+    display: flex; gap: 10px; justify-content: center; margin: 24px 0;
+  }
+  .code-inputs input {
+    width: 52px; height: 60px;
+    background: var(--bg-card); border: 2px solid var(--border);
+    color: var(--gold); font-size: 28px; font-weight: 800;
+    text-align: center; border-radius: 8px;
+    font-family: var(--font-display);
+    transition: border-color .2s;
+  }
+  .code-inputs input:focus {
+    border-color: var(--gold); outline: none;
+  }
+
+  .resend-row {
+    text-align: center; margin-top: 16px; font-size: 13px; color: var(--text-dim);
+  }
+  .resend-btn {
+    background: none; border: none; color: var(--gold);
+    font-weight: 600; font-size: 13px; cursor: pointer;
+    text-decoration: underline;
+  }
+  .resend-btn:disabled { color: var(--text-dim); cursor: default; text-decoration: none; }
+
+  .email-display {
+    text-align: center; color: var(--gold); font-weight: 600;
+    font-size: 14px; margin-bottom: 6px;
+    word-break: break-all;
+  }
+
+  .verify-icon {
+    text-align: center; font-size: 48px; margin-bottom: 12px;
+  }
+
+  .timer {
+    text-align: center; font-size: 12px; color: var(--text-dim);
+    margin-top: 8px;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  .shake { animation: shake .4s; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .step.active { animation: fadeIn .3s ease; }
+</style>
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand"><img src="/img/icon.png" alt="">Ffilmes<span style="color:var(--gold)">.</span>cinema</div>
+
+    <!-- ======= PASSO 1: FORMULÁRIO DE REGISTRO ======= -->
+    <div class="step active" id="step-register">
+      <p class="auth-sub">Crie sua conta gratuita</p>
+      <div class="form-msg" id="msg"></div>
+
+      <form id="register-form">
+        <div class="field">
+          <label for="name">Nome</label>
+          <input type="text" id="name" required placeholder="Seu nome">
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" required placeholder="voce@email.com">
+          <div class="field-error" id="email-error" style="display:none;"></div>
+        </div>
+        <div class="field">
+          <label for="password">Senha</label>
+          <div class="password-wrapper">
+            <input type="password" id="password" required minlength="6" placeholder="Mínimo 6 caracteres">
+            <button type="button" class="toggle-pass" onclick="togglePassword('password', this)">👁</button>
+          </div>
+          <div class="password-strength" id="strength-bars">
+            <div class="strength-bar" id="bar1"></div>
+            <div class="strength-bar" id="bar2"></div>
+            <div class="strength-bar" id="bar3"></div>
+            <div class="strength-bar" id="bar4"></div>
+          </div>
+          <div class="strength-label" id="strength-label"></div>
+        </div>
+        <div class="field">
+          <label for="password-confirm">Confirmar Senha</label>
+          <div class="password-wrapper">
+            <input type="password" id="password-confirm" required minlength="6" placeholder="Repita a senha">
+            <button type="button" class="toggle-pass" onclick="togglePassword('password-confirm', this)">👁</button>
+          </div>
+          <div class="match-status" id="match-status"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="register-btn">Criar conta</button>
+      </form>
+
+      <p class="auth-switch">Já tem conta? <a href="/login.html">Entrar</a></p>
+    </div>
+
+    <!-- ======= PASSO 2: VERIFICAÇÃO DO CÓDIGO ======= -->
+    <div class="step" id="step-verify">
+      <div class="verify-icon">📧</div>
+      <p class="auth-sub">Verificação de e-mail</p>
+      <p style="text-align:center; font-size:13px; color:var(--text-dim); margin-bottom:6px;">
+        Enviamos um código de 6 dígitos para:
+      </p>
+      <div class="email-display" id="verify-email"></div>
+
+      <div id="simulated-code-box" style="display:none; background:#1a1a24; border:2px dashed var(--gold); border-radius:10px; padding:16px; margin:16px 0; text-align:center;">
+        <p style="font-size:12px; color:var(--gold); margin:0 0 6px 0; font-weight:600;">MODO SIMULACAO - Seu codigo:</p>
+        <div id="simulated-code-text" style="font-size:32px; font-weight:900; color:var(--gold); letter-spacing:10px; font-family:monospace;"></div>
+        <p style="font-size:11px; color:var(--text-dim); margin:8px 0 0 0;">Copie o codigo acima e cole nos campos abaixo</p>
+      </div>
+
+      <div class="form-msg" id="verify-msg"></div>
+
+      <div class="code-inputs" id="code-inputs">
+        <input type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code">
+        <input type="text" maxlength="1" inputmode="numeric">
+        <input type="text" maxlength="1" inputmode="numeric">
+        <input type="text" maxlength="1" inputmode="numeric">
+        <input type="text" maxlength="1" inputmode="numeric">
+        <input type="text" maxlength="1" inputmode="numeric">
+      </div>
+
+      <button class="btn btn-primary btn-block" id="verify-btn" onclick="verifyCode()">Verificar código</button>
+
+      <div class="timer" id="timer-display"></div>
+
+      <div class="resend-row">
+        Não recebeu? <button class="resend-btn" id="resend-btn" onclick="resendCode()" disabled>Reenviar código</button>
+      </div>
+
+      <p class="auth-switch" style="margin-top:16px;">
+        <a href="#" onclick="goBack()" style="color:var(--text-dim);">← Voltar ao formulário</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script>
+let pendingEmail = '';
+let resendTimer = null;
+
+// ===== TOGGLE SENHA =====
+function togglePassword(inputId, btn) {
+  const input = document.getElementById(inputId);
+  if (input.type === 'password') {
+    input.type = 'text';
+    btn.textContent = '🔒';
+  } else {
+    input.type = 'password';
+    btn.textContent = '👁';
+  }
+}
+
+// ===== FORÇA DA SENHA =====
+document.getElementById('password').addEventListener('input', (e) => {
+  const val = e.target.value;
+  let score = 0;
+  if (val.length >= 6) score++;
+  if (val.length >= 8) score++;
+  if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+  if (/[0-9]/.test(val) && /[^a-zA-Z0-9]/.test(val)) score++;
+
+  const bars = document.querySelectorAll('.strength-bar');
+  const labels = ['', 'Fraca', 'Razoável', 'Boa', 'Forte'];
+  const classes = ['', 'weak', 'medium', 'medium', 'strong'];
+  bars.forEach((bar, i) => {
+    bar.className = 'strength-bar';
+    if (i < score) bar.classList.add(classes[score]);
+  });
+  document.getElementById('strength-label').textContent = val.length > 0 ? labels[score] : '';
+
+  checkMatch();
+});
+
+// ===== CONFIRMAR SENHA =====
+document.getElementById('password-confirm').addEventListener('input', checkMatch);
+
+function checkMatch() {
+  const pass = document.getElementById('password').value;
+  const confirm = document.getElementById('password-confirm').value;
+  const el = document.getElementById('match-status');
+  if (!confirm) { el.innerHTML = ''; return; }
+  if (pass === confirm) {
+    el.className = 'match-status ok';
+    el.innerHTML = '✓ Senhas coincidem';
+  } else {
+    el.className = 'match-status mismatch';
+    el.innerHTML = '✗ Senhas não coincidem';
+  }
+}
+
+// ===== VALIDAÇÃO DE EMAIL =====
+document.getElementById('email').addEventListener('blur', (e) => {
+  const val = e.target.value.trim();
+  const err = document.getElementById('email-error');
+  if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+    err.textContent = 'Formato de e-mail inválido.';
+    err.style.display = 'block';
+  } else {
+    err.style.display = 'none';
+  }
+});
+
+// ===== SUBMIT REGISTRO =====
+document.getElementById('register-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('msg');
+  msg.className = 'form-msg';
+
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('password-confirm').value;
+
+  if (password !== confirmPassword) {
+    msg.textContent = 'As senhas não coincidem.';
+    msg.className = 'form-msg error';
+    document.getElementById('password-confirm').focus();
+    return;
+  }
+
+  const email = document.getElementById('email').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    msg.textContent = 'Formato de e-mail inválido.';
+    msg.className = 'form-msg error';
+    return;
+  }
+
+  const btn = document.getElementById('register-btn');
+  btn.disabled = true;
+  btn.textContent = 'Enviando código...';
+
+  try {
+    const result = await API.post('/auth/register', {
+      name: document.getElementById('name').value.trim(),
+      email,
+      password,
+    });
+    pendingEmail = email;
+    showStep('step-verify');
+    document.getElementById('verify-email').textContent = email;
+    if (result.code) {
+      showSimulatedCode(result.code);
+    }
+    startResendTimer();
+    setupCodeInputs();
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.className = 'form-msg error';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Criar conta';
+  }
+});
+
+// ===== CODE INPUTS =====
+function setupCodeInputs() {
+  const inputs = document.querySelectorAll('#code-inputs input');
+  inputs[0].focus();
+
+  inputs.forEach((input, i) => {
+    input.value = '';
+
+    input.addEventListener('input', (e) => {
+      const val = e.target.value.replace(/\D/g, '');
+      e.target.value = val;
+      if (val && i < inputs.length - 1) {
+        inputs[i + 1].focus();
+      }
+      // Auto-verificar quando todos preenchidos
+      if (i === inputs.length - 1 && val) {
+        const code = Array.from(inputs).map(inp => inp.value).join('');
+        if (code.length === 6) verifyCode();
+      }
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && !e.target.value && i > 0) {
+        inputs[i - 1].focus();
+      }
+    });
+
+    // Suporte a colar código
+    input.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const paste = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+      paste.split('').forEach((char, idx) => {
+        if (inputs[idx]) inputs[idx].value = char;
+      });
+      if (paste.length === 6) verifyCode();
+    });
+  });
+}
+
+// ===== VERIFICAR CÓDIGO =====
+async function verifyCode() {
+  const inputs = document.querySelectorAll('#code-inputs input');
+  const code = Array.from(inputs).map(inp => inp.value).join('');
+  const msg = document.getElementById('verify-msg');
+  msg.className = 'form-msg';
+
+  if (code.length !== 6) {
+    msg.textContent = 'Digite o código completo de 6 dígitos.';
+    msg.className = 'form-msg error';
+    return;
+  }
+
+  const btn = document.getElementById('verify-btn');
+  btn.disabled = true;
+  btn.textContent = 'Verificando...';
+
+  try {
+    await API.post('/auth/verify-code', { email: pendingEmail, code });
+    window.location.href = '/';
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.className = 'form-msg error';
+    const container = document.getElementById('code-inputs');
+    container.classList.add('shake');
+    setTimeout(() => container.classList.remove('shake'), 400);
+    inputs.forEach(i => i.value = '');
+    inputs[0].focus();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Verificar código';
+  }
+}
+
+// ===== REENVIAR CÓDIGO =====
+async function resendCode() {
+  const btn = document.getElementById('resend-btn');
+  btn.disabled = true;
+  try {
+    const result = await API.post('/auth/resend-code', { email: pendingEmail });
+    const msg = document.getElementById('verify-msg');
+    msg.textContent = 'Novo código enviado!';
+    msg.className = 'form-msg success';
+    if (result.code) {
+      showSimulatedCode(result.code);
+    }
+    startResendTimer();
+  } catch (err) {
+    const msg = document.getElementById('verify-msg');
+    msg.textContent = err.message;
+    msg.className = 'form-msg error';
+    btn.disabled = false;
+  }
+}
+
+// ===== TIMER REENVIO =====
+function startResendTimer() {
+  const btn = document.getElementById('resend-btn');
+  const timerEl = document.getElementById('timer-display');
+  btn.disabled = true;
+  let seconds = 60;
+
+  if (resendTimer) clearInterval(resendTimer);
+  resendTimer = setInterval(() => {
+    seconds--;
+    timerEl.textContent = `Aguarde ${seconds}s para reenviar`;
+    if (seconds <= 0) {
+      clearInterval(resendTimer);
+      timerEl.textContent = '';
+      btn.disabled = false;
+    }
+  }, 1000);
+}
+
+// ===== NAVEGAÇÃO =====
+function showStep(id) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goBack() {
+  showStep('step-register');
+}
+
+// ===== CODIGO SIMULADO =====
+function showSimulatedCode(code) {
+  const box = document.getElementById('simulated-code-box');
+  const text = document.getElementById('simulated-code-text');
+  text.textContent = code;
+  box.style.display = 'block';
+
+  const inputs = document.querySelectorAll('#code-inputs input');
+  code.split('').forEach((char, i) => { if (inputs[i]) inputs[i].value = char; });
+}
+</script>
+</body>
+</html>

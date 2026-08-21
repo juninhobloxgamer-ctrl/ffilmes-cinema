@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ffilmes Cinema — Catálogo</title>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="header-mount"></div>
+
+<section class="catalog-hero">
+  <h1>O catálogo Ffilmes</h1>
+  <p><span class="catalog-count" id="total-count">—</span> títulos entre filmes e séries. Clique em qualquer capa para ver a sinopse e as informações completas.</p>
+</section>
+
+<div class="filter-bar">
+  <button class="filter-chip active" data-type="">Tudo</button>
+  <button class="filter-chip" data-type="movie">Filmes</button>
+  <button class="filter-chip" data-type="series">Séries</button>
+  <select id="genre-select">
+    <option value="">Todos os gêneros</option>
+  </select>
+  <select id="sort-select">
+    <option value="recent">Mais recentes</option>
+    <option value="rating">Melhor avaliados</option>
+    <option value="az">Ordem alfabética</option>
+  </select>
+  <input type="text" id="search-input" placeholder="Buscar por título...">
+  <button class="filter-clear" id="clear-filters">Limpar filtros</button>
+</div>
+
+<div class="catalog-grid" id="grid"></div>
+<div class="load-more-wrap">
+  <button class="btn btn-ghost btn-lg" id="load-more">Carregar mais títulos</button>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<footer>© 2026 Ffilmes Cinema. Catálogo de demonstração com títulos e capas gerados — cadastre seu próprio conteúdo licenciado no painel admin.</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/header.js"></script>
+<script>
+let ALL = [];
+let filtered = [];
+let renderedCount = 0;
+const PAGE_SIZE = 60;
+
+const state = { type: '', genre: '', search: '', sort: 'recent' };
+
+function cardHtml(item) {
+  return `
+    <div class="card" data-id="${item.id}" tabindex="0" role="button" aria-label="Ver detalhes de ${escapeHtml(item.title)}">
+      <div class="card-poster">
+        <img src="${item.poster_url}" alt="${escapeHtml(item.title)}" loading="lazy">
+        <span class="card-badge">${item.type === 'movie' ? 'Filme' : 'Série'}</span>
+      </div>
+      <div class="card-info">
+        <div class="card-title">${escapeHtml(item.title)}</div>
+        <div class="card-sub"><span class="rating">★ ${(item.rating || 0).toFixed(1)}</span><span>·</span><span>${item.year || ''}</span></div>
+      </div>
+    </div>`;
+}
+
+function applyFilters() {
+  filtered = ALL.filter(i => {
+    if (state.type && i.type !== state.type) return false;
+    if (state.genre && i.genre !== state.genre) return false;
+    if (state.search && !i.title.toLowerCase().includes(state.search.toLowerCase())) return false;
+    return true;
+  });
+
+  if (state.sort === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+  else if (state.sort === 'az') filtered.sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
+  else filtered.sort((a, b) => b.id - a.id);
+
+  renderedCount = 0;
+  document.getElementById('grid').innerHTML = '';
+  renderNextPage();
+}
+
+function renderNextPage() {
+  const grid = document.getElementById('grid');
+  const next = filtered.slice(renderedCount, renderedCount + PAGE_SIZE);
+  grid.insertAdjacentHTML('beforeend', next.map(cardHtml).join(''));
+  renderedCount += next.length;
+
+  document.getElementById('total-count').textContent = `${filtered.length} de ${ALL.length}`;
+  document.getElementById('load-more').style.display = renderedCount >= filtered.length ? 'none' : 'inline-block';
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Nada encontrado</h3><p>Tente ajustar os filtros ou o termo de busca.</p></div>`;
+  }
+}
+
+function openModal(item) {
+  document.getElementById('modal-box').innerHTML = `
+    <div class="modal-poster"><img src="${item.poster_url}" alt="${escapeHtml(item.title)}"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">✕</button>
+      <span class="modal-badge">${item.type === 'movie' ? 'Filme' : 'Série'}</span>
+      <h2 class="modal-title">${escapeHtml(item.title)}</h2>
+      <div class="modal-meta">
+        <span class="rating">★ ${(item.rating || 0).toFixed(1)}</span>
+        <span>${item.year || ''}</span>
+        <span class="pill">${escapeHtml(item.genre || '')}</span>
+        <span>${escapeHtml(item.duration || '')}</span>
+      </div>
+      <p class="modal-synopsis">${escapeHtml(item.synopsis || 'Sinopse não disponível.')}</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-lg" id="modal-play-btn">▶ Assistir</button>
+      </div>
+      <dl class="modal-info-grid">
+        <div><dt>Ano de lançamento</dt><dd>${item.year || '—'}</dd></div>
+        <div><dt>Gênero</dt><dd>${escapeHtml(item.genre || '—')}</dd></div>
+        <div><dt>Duração</dt><dd>${escapeHtml(item.duration || '—')}</dd></div>
+        <div><dt>Avaliação</dt><dd>★ ${(item.rating || 0).toFixed(1)} / 10</dd></div>
+      </dl>
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-play-btn')?.addEventListener('click', () => showToast('Reprodução em breve.'));
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+document.getElementById('modal-overlay').addEventListener('click', (e) => {
+  if (e.target.id === 'modal-overlay') closeModal();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+document.getElementById('grid').addEventListener('click', (e) => {
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const item = ALL.find(i => i.id === Number(card.dataset.id));
+  if (item) openModal(item);
+});
+document.getElementById('grid').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest('.card');
+  if (!card) return;
+  e.preventDefault();
+  const item = ALL.find(i => i.id === Number(card.dataset.id));
+  if (item) openModal(item);
+});
+
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    state.type = chip.dataset.type;
+    applyFilters();
+  });
+});
+document.getElementById('genre-select').addEventListener('change', (e) => { state.genre = e.target.value; applyFilters(); });
+document.getElementById('sort-select').addEventListener('change', (e) => { state.sort = e.target.value; applyFilters(); });
+
+let searchTimer;
+document.getElementById('search-input').addEventListener('input', (e) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { state.search = e.target.value.trim(); applyFilters(); }, 250);
+});
+
+document.getElementById('clear-filters').addEventListener('click', () => {
+  state.type = ''; state.genre = ''; state.search = ''; state.sort = 'recent';
+  document.getElementById('genre-select').value = '';
+  document.getElementById('sort-select').value = 'recent';
+  document.getElementById('search-input').value = '';
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('.filter-chip[data-type=""]').classList.add('active');
+  applyFilters();
+});
+
+document.getElementById('load-more').addEventListener('click', renderNextPage);
+
+async function init() {
+  await renderHeader('home');
+  ALL = await API.get('/titles');
+
+  const genres = [...new Set(ALL.map(i => i.genre).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const genreSelect = document.getElementById('genre-select');
+  genres.forEach(g => {
+    const opt = document.createElement('option');
+    opt.value = g; opt.textContent = g;
+    genreSelect.appendChild(opt);
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('type')) {
+    state.type = params.get('type');
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.toggle('active', c.dataset.type === state.type));
+  }
+  if (params.get('search')) {
+    state.search = params.get('search');
+    document.getElementById('search-input').value = state.search;
+  }
+
+  applyFilters();
+}
+init();
+</script>
+</body>
+</html>

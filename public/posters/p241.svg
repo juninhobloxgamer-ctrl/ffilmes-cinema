@@ -1,0 +1,36 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%" gradientTransform="rotate(173 .5 .5)">
+      <stop offset="0%" stop-color="#3a0e0e"/>
+      <stop offset="60%" stop-color="#d6321f" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#3a0e0e"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="#3a0e0e"/>
+  <rect width="400" height="600" fill="url(#g)"/>
+  <rect x="-134.489292208561" y="-50" width="26" height="700" transform="rotate(18 -134.489292208561 300)" fill="#ff8a3d" opacity="0.06"/><rect x="-51.534035887135225" y="-50" width="26" height="700" transform="rotate(18 -51.534035887135225 300)" fill="#ff8a3d" opacity="0.06"/><rect x="17.458856923001683" y="-50" width="26" height="700" transform="rotate(18 17.458856923001683 300)" fill="#ff8a3d" opacity="0.06"/><rect x="81.0083247730586" y="-50" width="26" height="700" transform="rotate(18 81.0083247730586 300)" fill="#ff8a3d" opacity="0.06"/><rect x="156.91453116658565" y="-50" width="26" height="700" transform="rotate(18 156.91453116658565 300)" fill="#ff8a3d" opacity="0.06"/><rect x="212.52534094501783" y="-50" width="26" height="700" transform="rotate(18 212.52534094501783 300)" fill="#ff8a3d" opacity="0.06"/><rect x="283.40539967027064" y="-50" width="26" height="700" transform="rotate(18 283.40539967027064 300)" fill="#ff8a3d" opacity="0.06"/><rect x="364.55238811164384" y="-50" width="26" height="700" transform="rotate(18 364.55238811164384 300)" fill="#ff8a3d" opacity="0.06"/><rect x="421.9870350248991" y="-50" width="26" height="700" transform="rotate(18 421.9870350248991 300)" fill="#ff8a3d" opacity="0.06"/><rect x="506.097804453315" y="-50" width="26" height="700" transform="rotate(18 506.097804453315 300)" fill="#ff8a3d" opacity="0.06"/><rect x="575.7994774037967" y="-50" width="26" height="700" transform="rotate(18 575.7994774037967 300)" fill="#ff8a3d" opacity="0.06"/><rect x="631.8167584778897" y="-50" width="26" height="700" transform="rotate(18 631.8167584778897 300)" fill="#ff8a3d" opacity="0.06"/>
+  <rect width="400" height="600" fill="url(#fade)"/>
+
+  <!-- perfuração de filme (assinatura da marca) -->
+  <g fill="#3a0e0e" opacity="0.9">
+    <circle cx="12" cy="10" r="4.2"/><circle cx="36" cy="10" r="4.2"/><circle cx="60" cy="10" r="4.2"/><circle cx="84" cy="10" r="4.2"/><circle cx="108" cy="10" r="4.2"/><circle cx="132" cy="10" r="4.2"/><circle cx="156" cy="10" r="4.2"/><circle cx="180" cy="10" r="4.2"/><circle cx="204" cy="10" r="4.2"/><circle cx="228" cy="10" r="4.2"/><circle cx="252" cy="10" r="4.2"/><circle cx="276" cy="10" r="4.2"/><circle cx="300" cy="10" r="4.2"/><circle cx="324" cy="10" r="4.2"/><circle cx="348" cy="10" r="4.2"/><circle cx="372" cy="10" r="4.2"/>
+  </g>
+  <rect x="0" y="0" width="400" height="18" fill="#ff8a3d" opacity="0.9"/>
+  <g fill="#3a0e0e">
+    <circle cx="12" cy="9" r="4.2"/><circle cx="36" cy="9" r="4.2"/><circle cx="60" cy="9" r="4.2"/><circle cx="84" cy="9" r="4.2"/><circle cx="108" cy="9" r="4.2"/><circle cx="132" cy="9" r="4.2"/><circle cx="156" cy="9" r="4.2"/><circle cx="180" cy="9" r="4.2"/><circle cx="204" cy="9" r="4.2"/><circle cx="228" cy="9" r="4.2"/><circle cx="252" cy="9" r="4.2"/><circle cx="276" cy="9" r="4.2"/><circle cx="300" cy="9" r="4.2"/><circle cx="324" cy="9" r="4.2"/><circle cx="348" cy="9" r="4.2"/><circle cx="372" cy="9" r="4.2"/>
+  </g>
+
+  <text x="16" y="38" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#ff8a3d">FILME</text>
+  <text x="384" y="38" text-anchor="end" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#e8b84b">★ 9.4</text>
+
+  <text x="20" y="420" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">TERRA FIRME:</text>
+  <text x="20" y="462" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">CONSPIRAÇÃO</text>
+  <text x="20" y="504" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">ETERNA</text>
+  <text x="20" y="580" font-family="Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#ff8a3d">AÇÃO</text>
+</svg>

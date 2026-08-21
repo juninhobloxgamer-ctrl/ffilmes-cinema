@@ -1,0 +1,34 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%" gradientTransform="rotate(143 .5 .5)">
+      <stop offset="0%" stop-color="#3a0e0e"/>
+      <stop offset="60%" stop-color="#d6321f" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#3a0e0e"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="#3a0e0e"/>
+  <rect width="400" height="600" fill="url(#g)"/>
+  <rect x="-137.71927365820787" y="-50" width="26" height="700" transform="rotate(18 -137.71927365820787 300)" fill="#ff8a3d" opacity="0.06"/><rect x="-57.83223482578269" y="-50" width="26" height="700" transform="rotate(18 -57.83223482578269 300)" fill="#ff8a3d" opacity="0.06"/><rect x="3.629344360557705" y="-50" width="26" height="700" transform="rotate(18 3.629344360557705 300)" fill="#ff8a3d" opacity="0.06"/><rect x="88.39079601540304" y="-50" width="26" height="700" transform="rotate(18 88.39079601540304 300)" fill="#ff8a3d" opacity="0.06"/><rect x="154.1086434704332" y="-50" width="26" height="700" transform="rotate(18 154.1086434704332 300)" fill="#ff8a3d" opacity="0.06"/><rect x="213.9708536714044" y="-50" width="26" height="700" transform="rotate(18 213.9708536714044 300)" fill="#ff8a3d" opacity="0.06"/><rect x="298.13778074284807" y="-50" width="26" height="700" transform="rotate(18 298.13778074284807 300)" fill="#ff8a3d" opacity="0.06"/><rect x="351.68095961369664" y="-50" width="26" height="700" transform="rotate(18 351.68095961369664 300)" fill="#ff8a3d" opacity="0.06"/><rect x="431.8883707671318" y="-50" width="26" height="700" transform="rotate(18 431.8883707671318 300)" fill="#ff8a3d" opacity="0.06"/><rect x="497.8475466629933" y="-50" width="26" height="700" transform="rotate(18 497.8475466629933 300)" fill="#ff8a3d" opacity="0.06"/><rect x="573.7168600351707" y="-50" width="26" height="700" transform="rotate(18 573.7168600351707 300)" fill="#ff8a3d" opacity="0.06"/><rect x="649.2666602872932" y="-50" width="26" height="700" transform="rotate(18 649.2666602872932 300)" fill="#ff8a3d" opacity="0.06"/>
+  <rect width="400" height="600" fill="url(#fade)"/>
+
+  <!-- perfuração de filme (assinatura da marca) -->
+  <g fill="#3a0e0e" opacity="0.9">
+    <circle cx="12" cy="10" r="4.2"/><circle cx="36" cy="10" r="4.2"/><circle cx="60" cy="10" r="4.2"/><circle cx="84" cy="10" r="4.2"/><circle cx="108" cy="10" r="4.2"/><circle cx="132" cy="10" r="4.2"/><circle cx="156" cy="10" r="4.2"/><circle cx="180" cy="10" r="4.2"/><circle cx="204" cy="10" r="4.2"/><circle cx="228" cy="10" r="4.2"/><circle cx="252" cy="10" r="4.2"/><circle cx="276" cy="10" r="4.2"/><circle cx="300" cy="10" r="4.2"/><circle cx="324" cy="10" r="4.2"/><circle cx="348" cy="10" r="4.2"/><circle cx="372" cy="10" r="4.2"/>
+  </g>
+  <rect x="0" y="0" width="400" height="18" fill="#ff8a3d" opacity="0.9"/>
+  <g fill="#3a0e0e">
+    <circle cx="12" cy="9" r="4.2"/><circle cx="36" cy="9" r="4.2"/><circle cx="60" cy="9" r="4.2"/><circle cx="84" cy="9" r="4.2"/><circle cx="108" cy="9" r="4.2"/><circle cx="132" cy="9" r="4.2"/><circle cx="156" cy="9" r="4.2"/><circle cx="180" cy="9" r="4.2"/><circle cx="204" cy="9" r="4.2"/><circle cx="228" cy="9" r="4.2"/><circle cx="252" cy="9" r="4.2"/><circle cx="276" cy="9" r="4.2"/><circle cx="300" cy="9" r="4.2"/><circle cx="324" cy="9" r="4.2"/><circle cx="348" cy="9" r="4.2"/><circle cx="372" cy="9" r="4.2"/>
+  </g>
+
+  <text x="16" y="38" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#ff8a3d">SÉRIE</text>
+  <text x="384" y="38" text-anchor="end" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#e8b84b">★ 9.5</text>
+
+  <text x="20" y="504" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">ILUSÃO SOMBRIA</text>
+  <text x="20" y="580" font-family="Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#ff8a3d">AÇÃO</text>
+</svg>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha lista — Ffilmes Cinema</title>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="header-mount"></div>
+<main class="rows-wrap" style="margin-top:110px;" id="rows-mount"></main>
+<footer>© 2026 Ffilmes Cinema.</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/header.js"></script>
+<script>
+function cardHtml(item) {
+  return `
+    <a class="card" href="/movie.html?id=${item.id}">
+      <div class="card-poster">
+        <img src="${item.poster_url}" alt="${escapeHtml(item.title)}" loading="lazy">
+        <span class="card-badge">${item.type === 'movie' ? 'Filme' : 'Série'}</span>
+      </div>
+      <div class="card-info">
+        <div class="card-title">${escapeHtml(item.title)}</div>
+        <div class="card-sub"><span class="rating">★ ${(item.rating || 0).toFixed(1)}</span><span>·</span><span>${item.year || ''}</span></div>
+      </div>
+    </a>`;
+}
+
+async function load() {
+  const user = await renderHeader('favorites');
+  if (!user) { window.location.href = '/login.html'; return; }
+
+  const items = await API.get('/titles/user/favorites');
+  const mount = document.getElementById('rows-mount');
+  if (items.length === 0) {
+    mount.innerHTML = `<div class="empty-state"><h3>Sua lista está vazia</h3><p>Adicione filmes e séries clicando em "Minha lista" na página do título.</p></div>`;
+    return;
+  }
+  mount.innerHTML = `
+    <div class="row-block">
+      <div class="row-head"><h2 class="row-title">Minha lista</h2><span class="row-count">${items.length} título(s)</span></div>
+      <div class="row-track" style="flex-wrap:wrap;">${items.map(cardHtml).join('')}</div>
+    </div>`;
+}
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%" gradientTransform="rotate(144 .5 .5)">
+      <stop offset="0%" stop-color="#0a0a20"/>
+      <stop offset="60%" stop-color="#5b21b6" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#0a0a20"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="#0a0a20"/>
+  <rect width="400" height="600" fill="url(#g)"/>
+  <circle cx="52" cy="54" r="3.9" fill="#22d3ee" opacity="0.41"/><circle cx="71" cy="231" r="3.8" fill="#22d3ee" opacity="0.41"/><circle cx="54" cy="308" r="5.6" fill="#22d3ee" opacity="0.44"/><circle cx="298" cy="414" r="5.5" fill="#22d3ee" opacity="0.45"/><circle cx="39" cy="213" r="4.7" fill="#22d3ee" opacity="0.31"/><circle cx="130" cy="401" r="2.4" fill="#22d3ee" opacity="0.49"/><circle cx="357" cy="407" r="5.1" fill="#22d3ee" opacity="0.55"/><circle cx="306" cy="419" r="2.8" fill="#22d3ee" opacity="0.41"/><circle cx="314" cy="207" r="5.3" fill="#22d3ee" opacity="0.54"/><circle cx="189" cy="124" r="2.1" fill="#22d3ee" opacity="0.27"/><circle cx="389" cy="369" r="5.2" fill="#22d3ee" opacity="0.34"/><circle cx="225" cy="1" r="4.4" fill="#22d3ee" opacity="0.31"/><circle cx="110" cy="283" r="4.2" fill="#22d3ee" opacity="0.49"/><circle cx="226" cy="332" r="2.7" fill="#22d3ee" opacity="0.43"/><circle cx="324" cy="83" r="4.8" fill="#22d3ee" opacity="0.63"/><circle cx="1" cy="261" r="4.5" fill="#22d3ee" opacity="0.56"/><circle cx="203" cy="111" r="2.9" fill="#22d3ee" opacity="0.55"/><circle cx="126" cy="143" r="2.3" fill="#22d3ee" opacity="0.35"/><circle cx="48" cy="411" r="4.6" fill="#22d3ee" opacity="0.42"/><circle cx="145" cy="416" r="4.4" fill="#22d3ee" opacity="0.36"/><circle cx="40" cy="197" r="2.7" fill="#22d3ee" opacity="0.37"/><circle cx="126" cy="393" r="5.3" fill="#22d3ee" opacity="0.49"/><circle cx="158" cy="381" r="4.0" fill="#22d3ee" opacity="0.45"/><circle cx="166" cy="375" r="2.1" fill="#22d3ee" opacity="0.58"/><circle cx="372" cy="363" r="4.9" fill="#22d3ee" opacity="0.48"/><circle cx="110" cy="94" r="2.1" fill="#22d3ee" opacity="0.63"/>
+  <rect width="400" height="600" fill="url(#fade)"/>
+
+  <!-- perfuração de filme (assinatura da marca) -->
+  <g fill="#0a0a20" opacity="0.9">
+    <circle cx="12" cy="10" r="4.2"/><circle cx="36" cy="10" r="4.2"/><circle cx="60" cy="10" r="4.2"/><circle cx="84" cy="10" r="4.2"/><circle cx="108" cy="10" r="4.2"/><circle cx="132" cy="10" r="4.2"/><circle cx="156" cy="10" r="4.2"/><circle cx="180" cy="10" r="4.2"/><circle cx="204" cy="10" r="4.2"/><circle cx="228" cy="10" r="4.2"/><circle cx="252" cy="10" r="4.2"/><circle cx="276" cy="10" r="4.2"/><circle cx="300" cy="10" r="4.2"/><circle cx="324" cy="10" r="4.2"/><circle cx="348" cy="10" r="4.2"/><circle cx="372" cy="10" r="4.2"/>
+  </g>
+  <rect x="0" y="0" width="400" height="18" fill="#22d3ee" opacity="0.9"/>
+  <g fill="#0a0a20">
+    <circle cx="12" cy="9" r="4.2"/><circle cx="36" cy="9" r="4.2"/><circle cx="60" cy="9" r="4.2"/><circle cx="84" cy="9" r="4.2"/><circle cx="108" cy="9" r="4.2"/><circle cx="132" cy="9" r="4.2"/><circle cx="156" cy="9" r="4.2"/><circle cx="180" cy="9" r="4.2"/><circle cx="204" cy="9" r="4.2"/><circle cx="228" cy="9" r="4.2"/><circle cx="252" cy="9" r="4.2"/><circle cx="276" cy="9" r="4.2"/><circle cx="300" cy="9" r="4.2"/><circle cx="324" cy="9" r="4.2"/><circle cx="348" cy="9" r="4.2"/><circle cx="372" cy="9" r="4.2"/>
+  </g>
+
+  <text x="16" y="38" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#22d3ee">FILME</text>
+  <text x="384" y="38" text-anchor="end" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#e8b84b">★ 6.5</text>
+
+  <text x="20" y="462" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">NOVA AURORA:</text>
+  <text x="20" y="504" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">BATALHA GELADA</text>
+  <text x="20" y="580" font-family="Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#22d3ee">FICÇÃO CIENTÍFICA</text>
+</svg>

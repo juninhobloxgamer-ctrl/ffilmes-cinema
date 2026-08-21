@@ -1,0 +1,35 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%" gradientTransform="rotate(150 .5 .5)">
+      <stop offset="0%" stop-color="#0d1230"/>
+      <stop offset="60%" stop-color="#3350c9" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#0d1230"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="#0d1230"/>
+  <rect width="400" height="600" fill="url(#g)"/>
+  <circle cx="114" cy="318" r="5.6" fill="#8f6fff" opacity="0.59"/><circle cx="46" cy="387" r="2.8" fill="#8f6fff" opacity="0.47"/><circle cx="265" cy="26" r="2.7" fill="#8f6fff" opacity="0.31"/><circle cx="164" cy="238" r="5.0" fill="#8f6fff" opacity="0.34"/><circle cx="12" cy="7" r="5.2" fill="#8f6fff" opacity="0.37"/><circle cx="295" cy="31" r="2.5" fill="#8f6fff" opacity="0.28"/><circle cx="112" cy="52" r="5.5" fill="#8f6fff" opacity="0.36"/><circle cx="64" cy="74" r="2.3" fill="#8f6fff" opacity="0.28"/><circle cx="185" cy="308" r="5.9" fill="#8f6fff" opacity="0.29"/><circle cx="260" cy="137" r="4.4" fill="#8f6fff" opacity="0.65"/><circle cx="390" cy="400" r="4.8" fill="#8f6fff" opacity="0.51"/><circle cx="300" cy="258" r="4.7" fill="#8f6fff" opacity="0.65"/><circle cx="170" cy="201" r="2.0" fill="#8f6fff" opacity="0.40"/><circle cx="202" cy="203" r="5.7" fill="#8f6fff" opacity="0.26"/><circle cx="260" cy="208" r="4.0" fill="#8f6fff" opacity="0.44"/><circle cx="209" cy="14" r="4.4" fill="#8f6fff" opacity="0.56"/><circle cx="114" cy="313" r="5.3" fill="#8f6fff" opacity="0.29"/><circle cx="135" cy="101" r="2.6" fill="#8f6fff" opacity="0.65"/><circle cx="169" cy="189" r="5.9" fill="#8f6fff" opacity="0.29"/><circle cx="269" cy="329" r="3.7" fill="#8f6fff" opacity="0.64"/><circle cx="277" cy="230" r="4.5" fill="#8f6fff" opacity="0.41"/><circle cx="122" cy="118" r="2.2" fill="#8f6fff" opacity="0.36"/><circle cx="101" cy="303" r="5.7" fill="#8f6fff" opacity="0.40"/><circle cx="271" cy="66" r="4.2" fill="#8f6fff" opacity="0.50"/><circle cx="2" cy="254" r="2.8" fill="#8f6fff" opacity="0.27"/><circle cx="54" cy="289" r="4.9" fill="#8f6fff" opacity="0.36"/>
+  <rect width="400" height="600" fill="url(#fade)"/>
+
+  <!-- perfuração de filme (assinatura da marca) -->
+  <g fill="#0d1230" opacity="0.9">
+    <circle cx="12" cy="10" r="4.2"/><circle cx="36" cy="10" r="4.2"/><circle cx="60" cy="10" r="4.2"/><circle cx="84" cy="10" r="4.2"/><circle cx="108" cy="10" r="4.2"/><circle cx="132" cy="10" r="4.2"/><circle cx="156" cy="10" r="4.2"/><circle cx="180" cy="10" r="4.2"/><circle cx="204" cy="10" r="4.2"/><circle cx="228" cy="10" r="4.2"/><circle cx="252" cy="10" r="4.2"/><circle cx="276" cy="10" r="4.2"/><circle cx="300" cy="10" r="4.2"/><circle cx="324" cy="10" r="4.2"/><circle cx="348" cy="10" r="4.2"/><circle cx="372" cy="10" r="4.2"/>
+  </g>
+  <rect x="0" y="0" width="400" height="18" fill="#8f6fff" opacity="0.9"/>
+  <g fill="#0d1230">
+    <circle cx="12" cy="9" r="4.2"/><circle cx="36" cy="9" r="4.2"/><circle cx="60" cy="9" r="4.2"/><circle cx="84" cy="9" r="4.2"/><circle cx="108" cy="9" r="4.2"/><circle cx="132" cy="9" r="4.2"/><circle cx="156" cy="9" r="4.2"/><circle cx="180" cy="9" r="4.2"/><circle cx="204" cy="9" r="4.2"/><circle cx="228" cy="9" r="4.2"/><circle cx="252" cy="9" r="4.2"/><circle cx="276" cy="9" r="4.2"/><circle cx="300" cy="9" r="4.2"/><circle cx="324" cy="9" r="4.2"/><circle cx="348" cy="9" r="4.2"/><circle cx="372" cy="9" r="4.2"/>
+  </g>
+
+  <text x="16" y="38" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#8f6fff">FILME</text>
+  <text x="384" y="38" text-anchor="end" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#e8b84b">★ 8.4</text>
+
+  <text x="20" y="462" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">BABEL: MIRAGEM</text>
+  <text x="20" y="504" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">RADIANTE</text>
+  <text x="20" y="580" font-family="Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#8f6fff">DRAMA</text>
+</svg>

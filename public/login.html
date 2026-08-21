@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar — Ffilmes Cinema</title>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand"><img src="/img/icon.png" alt="">Ffilmes<span style="color:var(--gold)">.</span>cinema</div>
+    <p class="auth-sub">Entre para continuar assistindo</p>
+
+    <div class="form-msg" id="msg"></div>
+
+    <form id="login-form">
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" required placeholder="voce@email.com">
+      </div>
+      <div class="field">
+        <label for="password">Senha</label>
+        <input type="password" id="password" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+    </form>
+
+    <p class="auth-switch">Ainda não tem conta? <a href="/register.html">Cadastre-se</a></p>
+    <p class="auth-hint">Acesso admin de demonstração: admin@ffilmes.com / admin123</p>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script>
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('msg');
+  msg.className = 'form-msg';
+  try {
+    await API.post('/auth/login', {
+      email: document.getElementById('email').value.trim(),
+      password: document.getElementById('password').value,
+    });
+    window.location.href = '/';
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.className = 'form-msg error';
+  }
+});
+</script>
+</body>
+</html>

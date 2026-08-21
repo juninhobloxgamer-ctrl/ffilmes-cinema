@@ -1,0 +1,36 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%" gradientTransform="rotate(149 .5 .5)">
+      <stop offset="0%" stop-color="#2c0f1f"/>
+      <stop offset="60%" stop-color="#d6336c" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#2c0f1f"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="600" fill="#2c0f1f"/>
+  <rect width="400" height="600" fill="url(#g)"/>
+  <rect x="-126.39218737035262" y="-50" width="26" height="700" transform="rotate(18 -126.39218737035262 300)" fill="#ffb6c1" opacity="0.06"/><rect x="-63.493083495174616" y="-50" width="26" height="700" transform="rotate(18 -63.493083495174616 300)" fill="#ffb6c1" opacity="0.06"/><rect x="1.745802193643341" y="-50" width="26" height="700" transform="rotate(18 1.745802193643341 300)" fill="#ffb6c1" opacity="0.06"/><rect x="71.6976114192024" y="-50" width="26" height="700" transform="rotate(18 71.6976114192024 300)" fill="#ffb6c1" opacity="0.06"/><rect x="151.75526577211477" y="-50" width="26" height="700" transform="rotate(18 151.75526577211477 300)" fill="#ffb6c1" opacity="0.06"/><rect x="220.7518964547216" y="-50" width="26" height="700" transform="rotate(18 220.7518964547216 300)" fill="#ffb6c1" opacity="0.06"/><rect x="287.12378687888736" y="-50" width="26" height="700" transform="rotate(18 287.12378687888736 300)" fill="#ffb6c1" opacity="0.06"/><rect x="359.486174229054" y="-50" width="26" height="700" transform="rotate(18 359.486174229054 300)" fill="#ffb6c1" opacity="0.06"/><rect x="434.1303499919645" y="-50" width="26" height="700" transform="rotate(18 434.1303499919645 300)" fill="#ffb6c1" opacity="0.06"/><rect x="498.7923608802188" y="-50" width="26" height="700" transform="rotate(18 498.7923608802188 300)" fill="#ffb6c1" opacity="0.06"/><rect x="573.2094015490351" y="-50" width="26" height="700" transform="rotate(18 573.2094015490351 300)" fill="#ffb6c1" opacity="0.06"/><rect x="640.4118877746275" y="-50" width="26" height="700" transform="rotate(18 640.4118877746275 300)" fill="#ffb6c1" opacity="0.06"/>
+  <rect width="400" height="600" fill="url(#fade)"/>
+
+  <!-- perfuração de filme (assinatura da marca) -->
+  <g fill="#2c0f1f" opacity="0.9">
+    <circle cx="12" cy="10" r="4.2"/><circle cx="36" cy="10" r="4.2"/><circle cx="60" cy="10" r="4.2"/><circle cx="84" cy="10" r="4.2"/><circle cx="108" cy="10" r="4.2"/><circle cx="132" cy="10" r="4.2"/><circle cx="156" cy="10" r="4.2"/><circle cx="180" cy="10" r="4.2"/><circle cx="204" cy="10" r="4.2"/><circle cx="228" cy="10" r="4.2"/><circle cx="252" cy="10" r="4.2"/><circle cx="276" cy="10" r="4.2"/><circle cx="300" cy="10" r="4.2"/><circle cx="324" cy="10" r="4.2"/><circle cx="348" cy="10" r="4.2"/><circle cx="372" cy="10" r="4.2"/>
+  </g>
+  <rect x="0" y="0" width="400" height="18" fill="#ffb6c1" opacity="0.9"/>
+  <g fill="#2c0f1f">
+    <circle cx="12" cy="9" r="4.2"/><circle cx="36" cy="9" r="4.2"/><circle cx="60" cy="9" r="4.2"/><circle cx="84" cy="9" r="4.2"/><circle cx="108" cy="9" r="4.2"/><circle cx="132" cy="9" r="4.2"/><circle cx="156" cy="9" r="4.2"/><circle cx="180" cy="9" r="4.2"/><circle cx="204" cy="9" r="4.2"/><circle cx="228" cy="9" r="4.2"/><circle cx="252" cy="9" r="4.2"/><circle cx="276" cy="9" r="4.2"/><circle cx="300" cy="9" r="4.2"/><circle cx="324" cy="9" r="4.2"/><circle cx="348" cy="9" r="4.2"/><circle cx="372" cy="9" r="4.2"/>
+  </g>
+
+  <text x="16" y="38" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#ffb6c1">SÉRIE</text>
+  <text x="384" y="38" text-anchor="end" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#e8b84b">★ 6.1</text>
+
+  <text x="20" y="420" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">O ÚLTIMO</text>
+  <text x="20" y="462" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">PROMESSA DEPOIS</text>
+  <text x="20" y="504" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">DE MARABAIA</text>
+  <text x="20" y="580" font-family="Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#ffb6c1">ROMANCE</text>
+</svg>
