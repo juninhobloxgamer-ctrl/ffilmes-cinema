@@ -3,18 +3,18 @@ const path = require('path');
 const db = require('./database');
 
 // ---------------------------------------------------------------
-// CATALOGO: 60 filmes + 40 series conhecidissimos
+// CATALOGO: 100 filmes + 50 series
 // (title, type, synopsis, year, genre, rating, duration)
 // ---------------------------------------------------------------
 const TITLES = [
-  // ============================ FILMES (60) ============================
+  // ============================ FILMES (100) ============================
   { title: 'Titanic', type: 'movie', year: 1997, genre: 'Romance', rating: 7.9, duration: '3h 14min',
     synopsis: 'Jack e Rose se apaixonam a bordo do luxuoso navio Titanic, que afunda em sua viagem inaugural.' },
   { title: 'Matrix', type: 'movie', year: 1999, genre: 'Ficção Científica', rating: 8.7, duration: '2h 16min',
     synopsis: 'Um hacker descobre que a realidade é uma simulação criada por máquinas e se junta à resistência.' },
   { title: 'Vingadores: Ultimato', type: 'movie', year: 2019, genre: 'Ação', rating: 8.4, duration: '3h 1min',
     synopsis: 'Os heróis sobreviventes unem forças para reverter o estalo de Thanos e salvar o universo.' },
-  { title: 'Batman: O Cavaleiro das Trevas', type: 'movie', year: 2008, genre: 'Ação', rating: 9.0, duration: '2h 32min',
+  { title: 'Batman: O Cavaleiro das Trevas', type: 'movie', year: 2008, genre: 'Ação', rating: 9, duration: '2h 32min',
     synopsis: 'Batman enfrenta o Coringa, um criminoso anárquico que quer mergulhar Gotham no caos.' },
   { title: 'Interestelar', type: 'movie', year: 2014, genre: 'Ficção Científica', rating: 8.7, duration: '2h 49min',
     synopsis: 'Um grupo de astronautas atravessa um buraco de minhoca em busca de um novo lar para a humanidade.' },
@@ -24,7 +24,7 @@ const TITLES = [
     synopsis: 'A jornada improvável de um homem simples pelos grandes momentos da história americana.' },
   { title: 'O Poderoso Chefão', type: 'movie', year: 1972, genre: 'Crime', rating: 9.2, duration: '2h 55min',
     synopsis: 'A saga da família Corleone e o peso do poder no submundo do crime em Nova York.' },
-  { title: 'O Poderoso Chefão: Parte II', type: 'movie', year: 1974, genre: 'Crime', rating: 9.0, duration: '3h 22min',
+  { title: 'O Poderoso Chefão: Parte II', type: 'movie', year: 1974, genre: 'Crime', rating: 9, duration: '3h 22min',
     synopsis: 'Michael Corleone expande o império da família enquanto a origem de Vito é revelada.' },
   { title: 'Pulp Fiction', type: 'movie', year: 1994, genre: 'Crime', rating: 8.9, duration: '2h 34min',
     synopsis: 'Histórias entrelaçadas de criminosos, boxeadores e um caso perdido em Los Angeles.' },
@@ -34,7 +34,7 @@ const TITLES = [
     synopsis: 'Frodo inicia a jornada para destruir o Um Anel e salvar a Terra-média da escuridão.' },
   { title: 'O Senhor dos Anéis: As Duas Torres', type: 'movie', year: 2002, genre: 'Fantasia', rating: 8.8, duration: '2h 59min',
     synopsis: 'A sociedade se divide enquanto a guerra contra Sauron se espalha pela Terra-média.' },
-  { title: 'O Senhor dos Anéis: O Retorno do Rei', type: 'movie', year: 2003, genre: 'Fantasia', rating: 9.0, duration: '3h 21min',
+  { title: 'O Senhor dos Anéis: O Retorno do Rei', type: 'movie', year: 2003, genre: 'Fantasia', rating: 9, duration: '3h 21min',
     synopsis: 'A batalha final pela Terra-média decide o destino do Um Anel e de Frodo.' },
   { title: 'Harry Potter e a Pedra Filosofal', type: 'movie', year: 2001, genre: 'Fantasia', rating: 7.6, duration: '2h 32min',
     synopsis: 'Harry descobre que é bruxo e entra na escola de magia de Hogwarts.' },
@@ -60,13 +60,13 @@ const TITLES = [
     synopsis: 'Um ex-fuzileiro é enviado a Pandora, onde precisa escolher entre a humanidade e o povo Na\'vi.' },
   { title: 'Oppenheimer', type: 'movie', year: 2023, genre: 'Drama', rating: 8.4, duration: '3h 0min',
     synopsis: 'A história do físico que liderou o projeto da bomba atômica e lidou com seu peso moral.' },
-  { title: 'Barbie', type: 'movie', year: 2023, genre: 'Comédia', rating: 7.0, duration: '1h 54min',
+  { title: 'Barbie', type: 'movie', year: 2023, genre: 'Comédia', rating: 7, duration: '1h 54min',
     synopsis: 'Barbie sai do mundo cor-de-rosa e descobre o que é ser humana no mundo real.' },
   { title: 'Coringa', type: 'movie', year: 2019, genre: 'Drama', rating: 8.4, duration: '2h 2min',
     synopsis: 'A queda de um comediante fracassado que se transforma no vilão mais icônico de Gotham.' },
   { title: 'Homem-Aranha: Sem Volta Para Casa', type: 'movie', year: 2021, genre: 'Ação', rating: 8.2, duration: '2h 28min',
     synopsis: 'Peter Parker abre o multiverso e enfrenta vilões de outras realidades.' },
-  { title: 'Duna', type: 'movie', year: 2021, genre: 'Ficção Científica', rating: 8.0, duration: '2h 35min',
+  { title: 'Duna', type: 'movie', year: 2021, genre: 'Ficção Científica', rating: 8, duration: '2h 35min',
     synopsis: 'Paul Atreides assume o destino do deserto de Arrakis, o planeta da especiaria.' },
   { title: '1917', type: 'movie', year: 2019, genre: 'Guerra', rating: 8.2, duration: '1h 59min',
     synopsis: 'Dois soldados britânicos cruzam o front em uma missão desesperada contra o tempo.' },
@@ -84,7 +84,7 @@ const TITLES = [
     synopsis: 'Um homem entediado cria um clube de luta secreto que cresce além do controle.' },
   { title: 'O Resgate do Soldado Ryan', type: 'movie', year: 1998, genre: 'Guerra', rating: 8.6, duration: '2h 49min',
     synopsis: 'Um pelotão é enviado para resgatar o soldado Ryan atrás das linhas inimigas.' },
-  { title: 'A Lista de Schindler', type: 'movie', year: 1993, genre: 'Drama', rating: 9.0, duration: '3h 15min',
+  { title: 'A Lista de Schindler', type: 'movie', year: 1993, genre: 'Drama', rating: 9, duration: '3h 15min',
     synopsis: 'O empresário Oskar Schindler salva centenas de judeus durante o Holocausto.' },
   { title: 'Um Sonho de Liberdade', type: 'movie', year: 1994, genre: 'Drama', rating: 9.3, duration: '2h 22min',
     synopsis: 'Um banqueiro preso injustamente constrói uma amizade e um plano de fuga ao longo de décadas.' },
@@ -96,13 +96,13 @@ const TITLES = [
     synopsis: 'Um assassino aposentado volta à ativa para vingar o cachorro que era seu último presente.' },
   { title: 'Rocky: Um Lutador', type: 'movie', year: 1976, genre: 'Drama', rating: 8.1, duration: '1h 59min',
     synopsis: 'Um boxeador desconhecido da Filadélfia ganha a chance de lutar pelo título mundial.' },
-  { title: 'Dirty Dancing', type: 'movie', year: 1987, genre: 'Romance', rating: 7.0, duration: '1h 40min',
+  { title: 'Dirty Dancing', type: 'movie', year: 1987, genre: 'Romance', rating: 7, duration: '1h 40min',
     synopsis: 'Em um resort, uma jovem descobre o amor e a dança nos braços do instrutor Johnny.' },
   { title: 'Grease: Nos Tempos da Brilhantina', type: 'movie', year: 1978, genre: 'Musical', rating: 7.2, duration: '1h 50min',
     synopsis: 'Um romance de verão entre Sandy e Danny enfrenta a vida escolar dos anos 50.' },
   { title: 'Mamma Mia!', type: 'movie', year: 2008, genre: 'Musical', rating: 6.5, duration: '1h 48min',
     synopsis: 'Às vésperas do casamento, Sophie tenta descobrir qual dos três ex-namorados da mãe é seu pai.' },
-  { title: 'La La Land: Cantando Estações', type: 'movie', year: 2016, genre: 'Musical', rating: 8.0, duration: '2h 8min',
+  { title: 'La La Land: Cantando Estações', type: 'movie', year: 2016, genre: 'Musical', rating: 8, duration: '2h 8min',
     synopsis: 'Uma atriz e um músico se apaixonam em Los Angeles enquanto perseguem seus sonhos.' },
   { title: 'Whiplash: Em Busca da Perfeição', type: 'movie', year: 2014, genre: 'Drama', rating: 8.5, duration: '1h 47min',
     synopsis: 'Um jovem baterista é levado ao limite por um professor de música implacável.' },
@@ -114,11 +114,11 @@ const TITLES = [
     synopsis: 'A história de P.T. Barnum, criador de um circo que celebrava o diferente.' },
   { title: 'Cidade de Deus', type: 'movie', year: 2002, genre: 'Crime', rating: 8.6, duration: '2h 10min',
     synopsis: 'A violência e a guerra pelo tráfico moldam a vida de jovens na Cidade de Deus.' },
-  { title: 'Tropa de Elite', type: 'movie', year: 2007, genre: 'Ação', rating: 8.0, duration: '1h 55min',
+  { title: 'Tropa de Elite', type: 'movie', year: 2007, genre: 'Ação', rating: 8, duration: '1h 55min',
     synopsis: 'O capitão Nascimento enfrenta o crime no Rio de Janeiro ao lado do BOPE.' },
   { title: 'O Auto da Compadecida', type: 'movie', year: 2000, genre: 'Comédia', rating: 8.6, duration: '1h 44min',
     synopsis: 'Chicó e João Grilo vivem aventuras de fé e esperteza no sertão nordestino.' },
-  { title: 'Central do Brasil', type: 'movie', year: 1998, genre: 'Drama', rating: 8.0, duration: '1h 53min',
+  { title: 'Central do Brasil', type: 'movie', year: 1998, genre: 'Drama', rating: 8, duration: '1h 53min',
     synopsis: 'Uma ex-professora cínica ajuda um menino a encontrar o pai pelo Brasil afora.' },
   { title: '2 Filhos de Francisco', type: 'movie', year: 2005, genre: 'Drama', rating: 7.8, duration: '2h 12min',
     synopsis: 'A história da dupla Zezé Di Camargo & Luciano e o sonho do pai de vê-los famosos.' },
@@ -128,8 +128,87 @@ const TITLES = [
     synopsis: 'Um escravo liberto se une a um caçador de recompensas para resgatar sua esposa.' },
   { title: 'It: A Coisa', type: 'movie', year: 2017, genre: 'Terror', rating: 7.3, duration: '2h 15min',
     synopsis: 'Um grupo de crianças enfrenta um palhaço maligno que assombra a cidade de Derry.' },
+  { title: 'Duna: Parte 2', type: 'movie', year: 2024, genre: 'Ficção Científica', rating: 8.5, duration: '2h 46min',
+    synopsis: 'Paul Atreides se une aos Fremen e busca vingança contra os conspiradores que destruíram sua família.' },
+  { title: 'Deadpool & Wolverine', type: 'movie', year: 2024, genre: 'Ação', rating: 7.7, duration: '2h 8min',
+    synopsis: 'Deadpool recruta um Wolverine relutante para salvar seu universo em uma aventura multiversal.' },
+  { title: 'Inside Out 2', type: 'movie', year: 2024, genre: 'Animação', rating: 7.6, duration: '1h 36min',
+    synopsis: 'Riley entra na adolescência e novas emoções como Ansiedade e Inveja bagunçam o quartel-general.' },
+  { title: 'Furiosa: Uma História de Mad Max', type: 'movie', year: 2024, genre: 'Ação', rating: 7.8, duration: '2h 28min',
+    synopsis: 'A jovem Furiosa é capturada e luta para sobreviver enquanto traça seu plano de vingança no deserto.' },
+  { title: 'Alien: Romulus', type: 'movie', year: 2024, genre: 'Terror', rating: 7.3, duration: '1h 59min',
+    synopsis: 'Um grupo de jovens coloniza uma estação espacial abandonada e enfrenta a criatura mais letal do universo.' },
+  { title: 'Gladiador 2', type: 'movie', year: 2024, genre: 'Ação', rating: 7, duration: '2h 28min',
+    synopsis: 'Lucius, neto de Marco Aurélio, é forçado a lutar no Coliseu após sua terra ser conquistada por Roma.' },
+  { title: 'Wicked', type: 'movie', year: 2024, genre: 'Musical', rating: 7.5, duration: '2h 8min',
+    synopsis: 'A amizade entre Elphaba e Glinda é forjada na escola de magia de Oz antes de uma separação dramática.' },
+  { title: 'Moana 2', type: 'movie', year: 2024, genre: 'Animação', rating: 6.8, duration: '1h 40min',
+    synopsis: 'Moana embarca em uma nova jornada pelo Oceano para encontrar uma ilha perdida e salvar seu povo.' },
+  { title: 'Sonic 3', type: 'movie', year: 2024, genre: 'Aventura', rating: 7.2, duration: '1h 50min',
+    synopsis: 'Sonic e seus amigos enfrentam Shadow, um poderoso inimigo com habilidades que desafiam seus limites.' },
+  { title: 'Mufasa: O Rei Leão', type: 'movie', year: 2024, genre: 'Animação', rating: 6.5, duration: '1h 58min',
+    synopsis: 'A origem de Mufasa é revelada enquanto ele e Taka, seu irmão adotivo, enfrentam uma ameaça mortal.' },
+  { title: 'O Corvo', type: 'movie', year: 2024, genre: 'Ação', rating: 5.5, duration: '1h 50min',
+    synopsis: 'Eric Draven ressuscita do além para vingar a morte de sua noiva em uma cidade sombria.' },
+  { title: 'Captain America: Brave New World', type: 'movie', year: 2025, genre: 'Ação', rating: 6.8, duration: '1h 58min',
+    synopsis: 'Sam Wilson assume o escudo de Capitão América e enfrenta uma conspiração global que ameaça a humanidade.' },
+  { title: 'Thunderbolts*', type: 'movie', year: 2025, genre: 'Ação', rating: 7, duration: '2h 6min',
+    synopsis: 'Um grupo de anti-heróis recrutados pelo governo enfrenta uma missão perigosa com motivações ocultas.' },
+  { title: 'Smile 2', type: 'movie', year: 2024, genre: 'Terror', rating: 6.9, duration: '2h 7min',
+    synopsis: 'Uma cantora pop é assombrada por uma entidade sinistra que se manifesta através de sorrisos perturbadores.' },
+  { title: 'Trap', type: 'movie', year: 2024, genre: 'Suspense', rating: 5.8, duration: '1h 45min',
+    synopsis: 'Um pai leva sua filha a um show e descobre que o evento é uma armadilha montada para capturá-lo.' },
+  { title: 'Civil War', type: 'movie', year: 2024, genre: 'Drama', rating: 7, duration: '1h 49min',
+    synopsis: 'Jornalistas viajam por um Estados Unidos devastado pela guerra civil para alcançar Washington antes do fim.' },
+  { title: 'Abigail', type: 'movie', year: 2024, genre: 'Terror', rating: 6.4, duration: '1h 49min',
+    synopsis: 'Sequestradores descobrem que a garota que mantêm refém é uma vampira com sede de sangue.' },
+  { title: 'Monkey Man', type: 'movie', year: 2024, genre: 'Ação', rating: 6.8, duration: '1h 53min',
+    synopsis: 'Um jovem lutador underground busca vingança contra a elite corrupta que destruiu sua família.' },
+  { title: 'Kung Fu Panda 4', type: 'movie', year: 2024, genre: 'Animação', rating: 6.5, duration: '1h 34min',
+    synopsis: 'Po precisa treinar um novo dragão guerreiro enquanto enfrenta uma vilã que copia os poderes dos vilões derrotados.' },
+  { title: 'Ghostbusters: Frozen Empire', type: 'movie', year: 2024, genre: 'Comédia', rating: 6.3, duration: '1h 55min',
+    synopsis: 'Os Caçadores de Fantasmas enfrentam uma antiga entidade que ameaça congelar Nova York para sempre.' },
+  { title: 'Godzilla x Kong: O Novo Império', type: 'movie', year: 2024, genre: 'Ação', rating: 6.1, duration: '1h 55min',
+    synopsis: 'Godzilla e Kong unem forças contra uma enorme ameaça subterrânea que coloca o mundo em perigo.' },
+  { title: 'Rebel Moon: Parte 2 - A Escrava do Crime', type: 'movie', year: 2024, genre: 'Ficção Científica', rating: 5, duration: '2h 2min',
+    synopsis: 'Kora e os sobreviventes preparam sua última batalha contra as forças imperiais.' },
+  { title: 'The Fall Guy', type: 'movie', year: 2024, genre: 'Ação', rating: 7, duration: '2h 6min',
+    synopsis: 'Um dublê veterano precisa encontrar um astro desaparecido enquanto se reconcilia com seu passado amoroso.' },
+  { title: 'IF - Amigos Imaginários', type: 'movie', year: 2024, genre: 'Fantasia', rating: 6, duration: '1h 44min',
+    synopsis: 'Uma menina descobre que pode ver amigos imaginários e ajuda reconectá-los com crianças que já cresceram.' },
+  { title: 'Atlas', type: 'movie', year: 2024, genre: 'Ficção Científica', rating: 5.5, duration: '1h 58min',
+    synopsis: 'Uma analista de inteligência entra em uma armadura mecanizada para deter um ex-militar que ameaça a humanidade.' },
+  { title: 'Kingdom of the Planet of the Apes', type: 'movie', year: 2024, genre: 'Ficção Científica', rating: 6.9, duration: '2h 25min',
+    synopsis: 'Gerações após a queda da humanidade, um jovem chimpanzé desafia um tirano para salvar seu clã.' },
+  { title: 'Bad Boys: Ride or Die', type: 'movie', year: 2024, genre: 'Ação', rating: 6.5, duration: '1h 55min',
+    synopsis: 'Mike e Marcus são forçados a fugir da lei enquanto investigam uma conspiração que ameaça suas vidas.' },
+  { title: 'Beverly Hills Cop: Axel F', type: 'movie', year: 2024, genre: 'Comédia', rating: 6.2, duration: '1h 58min',
+    synopsis: 'Axel Foley retorna a Beverly Hills para investigar uma ameaça contra seu velho amigo Taggart.' },
+  { title: 'Twisters', type: 'movie', year: 2024, genre: 'Ação', rating: 6.7, duration: '2h 2min',
+    synopsis: 'Caçadores de furacões se unem para enfrentar uma série de tornados devastadores no Meio-Oeste americano.' },
+  { title: 'Blink Twice', type: 'movie', year: 2024, genre: 'Suspense', rating: 6.3, duration: '1h 42min',
+    synopsis: 'Uma garçonete é convidada para uma ilha particular e descobre que nada é o que parece naquele paraíso.' },
+  { title: 'The Substance', type: 'movie', year: 2024, genre: 'Terror', rating: 7.4, duration: '2h 21min',
+    synopsis: 'Uma atriz famosa usa uma substância experimental que cria uma versão mais jovem de si mesma, mas com consequências terríveis.' },
+  { title: 'Nosferatu', type: 'movie', year: 2024, genre: 'Terror', rating: 7.2, duration: '2h 12min',
+    synopsis: 'Uma jovem é atormentada por um vampiro antigo e obscuro cujo desejo consumidor ameaça toda a cidade.' },
+  { title: 'A Complete Unknown', type: 'movie', year: 2024, genre: 'Drama', rating: 7.5, duration: '2h 20min',
+    synopsis: 'A ascensão de Bob Dylan no cenário musical dos anos 60 e o impacto de suas canções na cultura americana.' },
+  { title: 'Anora', type: 'movie', year: 2024, genre: 'Drama', rating: 7.8, duration: '2h 18min',
+    synopsis: 'Uma stripper de Las Vegas se casa por diversão com o filho de um oligarca russo, mas a família não aprova.' },
+  { title: 'Emilia Pérez', type: 'movie', year: 2024, genre: 'Drama', rating: 6.5, duration: '2h 12min',
+    synopsis: 'Um advogado é contratado por um chefão do narcotráfico que deseja desaparecer e viver como mulher.' },
+  { title: 'The Brutalist', type: 'movie', year: 2024, genre: 'Drama', rating: 7.6, duration: '3h 35min',
+    synopsis: 'Um arquiteto húngaro sobrevivente do Holocausto imigra para os EUA e enfrenta a corrupção do sonho americano.' },
+  { title: 'Conclave', type: 'movie', year: 2024, genre: 'Drama', rating: 7.5, duration: '2h 0min',
+    synopsis: 'O cardeal Lawrence preside a eleição de um novo papa e descobre segredos que abalam os pilares da Igreja.' },
+  { title: 'September 5', type: 'movie', year: 2024, genre: 'Drama', rating: 6.8, duration: '1h 35min',
+    synopsis: 'A equipe de transmissão esportiva da ABC cobre o sequestro de atletas israelenses nos Jogos de Munique em 1972.' },
+  { title: 'Nickel Boys', type: 'movie', year: 2024, genre: 'Drama', rating: 7, duration: '2h 0min',
+    synopsis: 'Dois adolescentes negros forjam uma amizade em um reformatório brutal na Flórida dos anos 60.' },
 
-  // ============================ SÉRIES (40) ============================
+  { title: 'Sing Sing', type: 'movie', year: 2024, genre: 'Drama', rating: 7.3, duration: '1h 47min',
+    synopsis: 'Detentos de uma prisão encontram redenção através de um programa de teatro que transforma suas vidas.' },
   { title: 'Game of Thrones', type: 'series', year: 2011, genre: 'Fantasia', rating: 9.2, duration: '8 temporadas',
     synopsis: 'Famílias nobres disputam o Trono de Ferro enquanto uma ameaça ancestral desperta no norte.' },
   { title: 'Breaking Bad', type: 'series', year: 2008, genre: 'Drama', rating: 9.5, duration: '5 temporadas',
@@ -138,7 +217,7 @@ const TITLES = [
     synopsis: 'Crianças dos anos 80 enfrentam criaturas do Mundo Invertido para salvar o amigo.' },
   { title: 'Friends', type: 'series', year: 1994, genre: 'Comédia', rating: 8.9, duration: '10 temporadas',
     synopsis: 'Seis amigos lidam com trabalho, amor e a vida em Nova York com muito humor.' },
-  { title: 'The Office', type: 'series', year: 2005, genre: 'Comédia', rating: 9.0, duration: '9 temporadas',
+  { title: 'The Office', type: 'series', year: 2005, genre: 'Comédia', rating: 9, duration: '9 temporadas',
     synopsis: 'O cotidiano hilário dos funcionários de uma empresa de papel em Scranton.' },
   { title: 'The Big Bang Theory', type: 'series', year: 2007, genre: 'Comédia', rating: 8.1, duration: '12 temporadas',
     synopsis: 'Físicos nerds e sua vizinha Penny protagonizam situações cômicas.' },
@@ -156,7 +235,7 @@ const TITLES = [
     synopsis: 'A família Shelby expande seu império criminoso em Birmingham após a Primeira Guerra.' },
   { title: 'Dark', type: 'series', year: 2017, genre: 'Ficção Científica', rating: 8.7, duration: '3 temporadas',
     synopsis: 'O desaparecimento de crianças revela segredos e viagens no tempo na cidade de Winden.' },
-  { title: 'The Witcher', type: 'series', year: 2019, genre: 'Fantasia', rating: 8.0, duration: '3 temporadas',
+  { title: 'The Witcher', type: 'series', year: 2019, genre: 'Fantasia', rating: 8, duration: '3 temporadas',
     synopsis: 'O caçador de monstros Geralt de Rivia navega por um mundo em guerra.' },
   { title: 'The Mandalorian', type: 'series', year: 2019, genre: 'Ficção Científica', rating: 8.6, duration: '3 temporadas',
     synopsis: 'Um caçador de recompensas solitário protege uma misteriosa criança na galáxia distante.' },
@@ -202,7 +281,7 @@ const TITLES = [
     synopsis: 'A família mais famosa de Springfield vive as sátiras mais ácidas da TV.' },
   { title: 'Rick and Morty', type: 'series', year: 2013, genre: 'Animação', rating: 9.1, duration: '7 temporadas',
     synopsis: 'Um cientista genial e seu neto viajam por dimensões absurdas.' },
-  { title: 'Round 6', type: 'series', year: 2021, genre: 'Suspense', rating: 8.0, duration: '3 temporadas',
+  { title: 'Round 6', type: 'series', year: 2021, genre: 'Suspense', rating: 8, duration: '3 temporadas',
     synopsis: 'Endividados disputam jogos mortais infantis pelo prêmio bilionário.' },
   { title: 'Better Call Saul', type: 'series', year: 2015, genre: 'Drama', rating: 8.9, duration: '6 temporadas',
     synopsis: 'A transformação do advogado Jimmy McGill no picareta Saul Goodman.' },
@@ -210,6 +289,26 @@ const TITLES = [
     synopsis: 'Um consultor financeiro lava dinheiro para um cartel em uma cidade turística.' },
   { title: 'Gambito da Rainha', type: 'series', year: 2020, genre: 'Drama', rating: 8.5, duration: '1 temporada',
     synopsis: 'A órfã Beth Harmon se torna uma lenda do xadrez mundial nos anos 60.' },
+  { title: 'Shōgun', type: 'series', year: 2024, genre: 'Drama', rating: 8.7, duration: '1 temporada',
+    synopsis: 'Um piloto inglês chega ao Japão feudal e se envolve nas intrigas políticas de um poderoso lord.' },
+  { title: 'The Bear', type: 'series', year: 2022, genre: 'Drama', rating: 8.6, duration: '3 temporadas',
+    synopsis: 'Um chef de elite retorna a Chicago para gerenciar a lanchonete de sua família após uma tragédia.' },
+  { title: 'House of the Dragon', type: 'series', year: 2022, genre: 'Fantasia', rating: 8.4, duration: '2 temporadas',
+    synopsis: 'A guerra civil dos Targaryen pelo Trono de Ferro se desenrola duas décadas antes de Game of Thrones.' },
+  { title: 'Fallout', type: 'series', year: 2024, genre: 'Ficção Científica', rating: 8.2, duration: '1 temporada',
+    synopsis: 'Sobreviventes de um refúgio pós-nuclear saem à superfície e descobrem um mundo perigoso e mutante.' },
+  { title: 'The Penguin', type: 'series', year: 2024, genre: 'Crime', rating: 8, duration: '1 temporada',
+    synopsis: 'O Penguin sobe ao poder no submundo do crime de Gotham após a queda do Coringa.' },
+  { title: 'Severance', type: 'series', year: 2022, genre: 'Ficção Científica', rating: 8.7, duration: '2 temporadas',
+    synopsis: 'Funcionários de uma empresa ligam seus cérebros entre vida pessoal e profissional em uma divisão perturbadora.' },
+  { title: 'The White Lotus', type: 'series', year: 2021, genre: 'Drama', rating: 7.9, duration: '3 temporadas',
+    synopsis: 'Hóspedes privilegiados e funcionários de um resort de luxo vivem dramas que culminam em tragédia.' },
+  { title: 'Baby Reindeer', type: 'series', year: 2024, genre: 'Drama', rating: 8.1, duration: '1 temporada',
+    synopsis: 'Um comediante é atormentado por uma stalker obsessiva enquanto lida com seus próprios traumas do passado.' },
+  { title: '3 Body Problem', type: 'series', year: 2024, genre: 'Ficção Científica', rating: 7.6, duration: '1 temporada',
+    synopsis: 'Um grupo de cientistas enfrenta a maior ameaça da história da humanidade com origens em um evento no passado da China.' },
+  { title: 'Reacher', type: 'series', year: 2022, genre: 'Ação', rating: 8.1, duration: '3 temporadas',
+    synopsis: 'Jack Reacher, um ex-militar itinerante, investiga conspirações e enfrenta criminosos com sua força brutal.' },
 ];
 
 // ---------------------------------------------------------------
@@ -271,56 +370,51 @@ function posterSvg(t, idx) {
   const n = lines.length;
   const y0 = 486 - (n - 1) * 19;
   const text = lines.map((l, i) =>
-    `<text x="20" y="${y0 + i * 38}" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">${escapeXml(l)}</text>`
+    '<text x="20" y="' + (y0 + i * 38) + '" font-family="Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="0.5" fill="#f2f1ee">' + escapeXml(l) + '</text>'
   ).join('\n  ');
 
   const peaks = [15, 30, 47, 62, 78, 93, 110, 128].map((x, i) =>
-    `${x} ${300 + ((idx * 37 + i * 53) % 90)}`
+    x + ' ' + (300 + ((idx * 37 + i * 53) % 90))
   ).join(' ');
 
-  return `<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%" gradientTransform="rotate(134 .5 .5)">
-      <stop offset="0%" stop-color="#101820"/>
-      <stop offset="55%" stop-color="${P}" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#101820"/>
-    </linearGradient>
-    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
-      <stop offset="60%" stop-color="#000" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#000" stop-opacity="0.88"/>
-    </linearGradient>
-  </defs>
-
-  <rect width="400" height="600" fill="#101820"/>
-  <rect width="400" height="600" fill="url(#g)"/>
-  <path d="M0 330 L61 348 L118 386 L154 284 L231 320 L273 332 L307 339 L340 300 L415 315 L400 600 L0 600 Z" fill="${A}" opacity="0.35"/>
-  <path d="M0 250 L${peaks} L0 340 Z" fill="${A}" opacity="0.18"/>
-  <rect width="400" height="600" fill="url(#fade)"/>
-
-  <g fill="#101820" opacity="0.9">
-    <circle cx="12" cy="10" r="4.2"/><circle cx="36" cy="10" r="4.2"/><circle cx="60" cy="10" r="4.2"/><circle cx="84" cy="10" r="4.2"/><circle cx="108" cy="10" r="4.2"/><circle cx="132" cy="10" r="4.2"/><circle cx="156" cy="10" r="4.2"/><circle cx="180" cy="10" r="4.2"/><circle cx="204" cy="10" r="4.2"/><circle cx="228" cy="10" r="4.2"/><circle cx="252" cy="10" r="4.2"/><circle cx="276" cy="10" r="4.2"/><circle cx="300" cy="10" r="4.2"/><circle cx="324" cy="10" r="4.2"/><circle cx="348" cy="10" r="4.2"/><circle cx="372" cy="10" r="4.2"/>
-  </g>
-  <rect x="0" y="0" width="400" height="18" fill="${A}" opacity="0.9"/>
-  <g fill="#101820">
-    <circle cx="12" cy="9" r="4.2"/><circle cx="36" cy="9" r="4.2"/><circle cx="60" cy="9" r="4.2"/><circle cx="84" cy="9" r="4.2"/><circle cx="108" cy="9" r="4.2"/><circle cx="132" cy="9" r="4.2"/><circle cx="156" cy="9" r="4.2"/><circle cx="180" cy="9" r="4.2"/><circle cx="204" cy="9" r="4.2"/><circle cx="228" cy="9" r="4.2"/><circle cx="252" cy="9" r="4.2"/><circle cx="276" cy="9" r="4.2"/><circle cx="300" cy="9" r="4.2"/><circle cx="324" cy="9" r="4.2"/><circle cx="348" cy="9" r="4.2"/><circle cx="372" cy="9" r="4.2"/>
-  </g>
-
-  <text x="16" y="38" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="${A}">${label}</text>
-  <text x="384" y="38" text-anchor="end" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#e8b84b">★ ${t.rating.toFixed(1)}</text>
-
-  ${text}
-  <text x="20" y="${y0 + n * 38 + 14}" font-family="Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="${A}">${escapeXml((t.genre || '').toUpperCase())} • ${t.year}</text>
-</svg>
-`;
+  return '<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">' +
+  '<defs>' +
+  '<linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%" gradientTransform="rotate(134 .5 .5)">' +
+  '<stop offset="0%" stop-color="#101820"/>' +
+  '<stop offset="55%" stop-color="' + P + '" stop-opacity="0.8"/>' +
+  '<stop offset="100%" stop-color="#101820"/>' +
+  '</linearGradient>' +
+  '<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">' +
+  '<stop offset="0%" stop-color="#000" stop-opacity="0"/>' +
+  '<stop offset="60%" stop-color="#000" stop-opacity="0"/>' +
+  '<stop offset="100%" stop-color="#000" stop-opacity="0.88"/>' +
+  '</linearGradient>' +
+  '</defs>' +
+  '<rect width="400" height="600" fill="#101820"/>' +
+  '<rect width="400" height="600" fill="url(#g)"/>' +
+  '<path d="M0 330 L61 348 L118 386 L154 284 L231 320 L273 332 L307 339 L340 300 L415 315 L400 600 L0 600 Z" fill="' + A + '" opacity="0.35"/>' +
+  '<path d="M0 250 L' + peaks + ' L0 340 Z" fill="' + A + '" opacity="0.18"/>' +
+  '<rect width="400" height="600" fill="url(#fade)"/>' +
+  '<g fill="#101820" opacity="0.9">' +
+  [12,36,60,84,108,132,156,180,204,228,252,276,300,324,348,372].map(cx => '<circle cx="' + cx + '" cy="10" r="4.2"/>').join('') +
+  '</g>' +
+  '<rect x="0" y="0" width="400" height="18" fill="' + A + '" opacity="0.9"/>' +
+  '<g fill="#101820">' +
+  [12,36,60,84,108,132,156,180,204,228,252,276,300,324,348,372].map(cx => '<circle cx="' + cx + '" cy="9" r="4.2"/>').join('') +
+  '</g>' +
+  '<text x="16" y="38" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="' + A + '">' + label + '</text>' +
+  '<text x="384" y="38" text-anchor="end" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#e8b84b">★ ' + t.rating.toFixed(1) + '</text>' +
+  text +
+  '<text x="20" y="' + (y0 + n * 38 + 14) + '" font-family="Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="' + A + '">' + escapeXml((t.genre || '').toUpperCase()) + ' • ' + t.year + '</text>' +
+  '</svg>';
 }
 
 // ---------------------------------------------------------------
 // EXECUCAO
 // ---------------------------------------------------------------
-const movies = TITLES.filter(t => t.type === 'movie').length;
-const series = TITLES.filter(t => t.type === 'series').length;
-console.log(`Catálogo: ${TITLES.length} títulos (${movies} filmes + ${series} séries)`);
+const moviesCount = TITLES.filter(t => t.type === 'movie').length;
+const seriesCount = TITLES.filter(t => t.type === 'series').length;
+console.log(`Catalogo: ${TITLES.length} titulos (${moviesCount} filmes + ${seriesCount} series)`);
 
 if (!fs.existsSync(POSTERS_DIR)) fs.mkdirSync(POSTERS_DIR, { recursive: true });
 
@@ -338,7 +432,7 @@ const run = db.transaction(() => {
     const slug = slugify(t.title);
     const file = path.join(POSTERS_DIR, slug + '.svg');
     fs.writeFileSync(file, posterSvg(t, i));
-    const url = `/posters/${slug}.svg`;
+    const url = '/posters/' + slug + '.svg';
     insert.run(t.type, t.title, t.synopsis, t.year, t.genre, t.rating, t.duration, url, url, '');
   });
 });
@@ -347,4 +441,4 @@ run();
 
 const count = db.prepare('SELECT type, COUNT(*) n FROM titles GROUP BY type').all();
 console.log('Banco atualizado:', JSON.stringify(count));
-console.log('Concluído! Rode "npm start" e abra http://localhost:3000');
+console.log('Concluido! Rode "npm start" e abra http://localhost:3000');
