@@ -430,9 +430,19 @@ const run = db.transaction(() => {
 
   TITLES.forEach((t, i) => {
     const slug = slugify(t.title);
-    const file = path.join(POSTERS_DIR, slug + '.svg');
-    fs.writeFileSync(file, posterSvg(t, i));
-    const url = '/posters/' + slug + '.svg';
+    const jpgFile = path.join(POSTERS_DIR, slug + '.jpg');
+    const pngFile = path.join(POSTERS_DIR, slug + '.png');
+    const svgFile = path.join(POSTERS_DIR, slug + '.svg');
+
+    let url;
+    if (fs.existsSync(jpgFile)) {
+      url = '/posters/' + slug + '.jpg';
+    } else if (fs.existsSync(pngFile)) {
+      url = '/posters/' + slug + '.png';
+    } else {
+      fs.writeFileSync(svgFile, posterSvg(t, i));
+      url = '/posters/' + slug + '.svg';
+    }
     insert.run(t.type, t.title, t.synopsis, t.year, t.genre, t.rating, t.duration, url, url, '');
   });
 });

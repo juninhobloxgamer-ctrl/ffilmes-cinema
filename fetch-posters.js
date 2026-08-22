@@ -119,6 +119,56 @@ const FALLBACK_ARTICLES = {
   'Sex Education': [['en', 'Sex Education (TV series)'], ['es', 'Sex Education (serie de televisión)'], ['it', 'Sex Education (serie televisiva)']],
   'Elite': [['en', 'Élite (TV series)'], ['es', 'Élite (serie de televisión)'], ['it', 'Élite (serie televisiva)']],
   'Ozark': [['en', 'Ozark (TV series)'], ['en', 'Ozark (season 1)'], ['de', 'Ozark (Fernsehserie)'], ['fr', 'Ozark (série télévisée)']],
+  'Duna: Parte 2': [['en', 'Dune: Part Two']],
+  'Deadpool & Wolverine': [['en', 'Deadpool & Wolverine']],
+  'Inside Out 2': [['en', 'Inside Out 2']],
+  'Furiosa: Uma História de Mad Max': [['en', 'Furiosa: A Mad Max Saga']],
+  'Alien: Romulus': [['en', 'Alien: Romulus']],
+  'Gladiador 2': [['en', 'Gladiator II']],
+  'Wicked': [['en', 'Wicked (2024 film)']],
+  'Moana 2': [['en', 'Moana 2']],
+  'Sonic 3': [['en', 'Sonic the Hedgehog 3']],
+  'Mufasa: O Rei Leão': [['en', 'Mufasa: The Lion King']],
+  'O Corvo': [['en', 'The Crow (2024 film)']],
+  'Captain America: Brave New World': [['en', 'Captain America: Brave New World']],
+  'Thunderbolts*': [['en', 'Thunderbolts*']],
+  'Smile 2': [['en', 'Smile 2']],
+  'Trap': [['en', 'Trap (2024 film)']],
+  'Civil War': [['en', 'Civil War (2024 film)']],
+  'Abigail': [['en', 'Abigail (2024 film)']],
+  'Monkey Man': [['en', 'Monkey Man (film)']],
+  'Kung Fu Panda 4': [['en', 'Kung Fu Panda 4']],
+  'Ghostbusters: Frozen Empire': [['en', 'Ghostbusters: Frozen Empire']],
+  'Godzilla x Kong: O Novo Império': [['en', 'Godzilla x Kong: The New Empire']],
+  'Rebel Moon: Parte 2 - A Escrava do Crime': [['en', 'Rebel Moon – Part 2: The Scargiver']],
+  'The Fall Guy': [['en', 'The Fall Guy (2024 film)']],
+  'IF - Amigos Imaginários': [['en', 'IF (film)']],
+  'Atlas': [['en', 'Atlas (2024 film)']],
+  'Kingdom of the Planet of the Apes': [['en', 'Kingdom of the Planet of the Apes']],
+  'Bad Boys: Ride or Die': [['en', 'Bad Boys: Ride or Die']],
+  'Beverly Hills Cop: Axel F': [['en', 'Beverly Hills Cop: Axel F']],
+  'Twisters': [['en', 'Twisters (film)']],
+  'Blink Twice': [['en', 'Blink Twice']],
+  'The Substance': [['en', 'The Substance']],
+  'Nosferatu': [['en', 'Nosferatu (2024 film)']],
+  'A Complete Unknown': [['en', 'A Complete Unknown']],
+  'Anora': [['en', 'Anora (film)']],
+  'Emilia Pérez': [['en', 'Emilia Pérez']],
+  'The Brutalist': [['en', 'The Brutalist']],
+  'Conclave': [['en', 'Conclave (film)']],
+  'September 5': [['en', 'September 5 (film)']],
+  'Nickel Boys': [['en', 'Nickel Boys (film)']],
+  'Sing Sing': [['en', 'Sing Sing (film)']],
+  'Shōgun': [['en', 'Shōgun (2024 TV series)'], ['en', 'Shōgun (2024 miniseries)']],
+  'The Bear': [['en', 'The Bear (TV series)']],
+  'House of the Dragon': [['en', 'House of the Dragon']],
+  'Fallout': [['en', 'Fallout (American TV series)'], ['en', 'Fallout (TV series)']],
+  'The Penguin': [['en', 'The Penguin (TV series)']],
+  'Severance': [['en', 'Severance (TV series)']],
+  'The White Lotus': [['en', 'The White Lotus']],
+  'Baby Reindeer': [['en', 'Baby Reindeer']],
+  '3 Body Problem': [['en', '3 Body Problem (TV series)']],
+  'Reacher': [['en', 'Reacher (TV series)']],
 };
 
 const PICK_WORDS = /poster|title card|key art|logo|promo|cover|blu-ray|dvd|season [0-9].*\.(jpe?g|png)$/i;
@@ -146,15 +196,36 @@ async function listFiles(lang, article) {
   return (p.images || []).map(i => i.title.replace(/^File:/, ''));
 }
 
+async function searchWikipedia(title) {
+  const cleanTitle = title.replace(/[:\-–—].*$/, '').trim();
+  for (const lang of ['en', 'pt']) {
+    try {
+      const u = `https://${lang}.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(cleanTitle)}&limit=3&format=json`;
+      const r = await fetch(u, UA);
+      if (!r.ok) continue;
+      const [, , names] = await r.json();
+      if (!names || !names.length) continue;
+      const article = names[0];
+      const files = await listFiles(lang, article);
+      const arts = files.filter(f => /\.(jpe?g|png|jpeg)$/i.test(f));
+      const named = arts.filter(f => PICK_WORDS.test(f) && !/skidmore|headshot|cropped|icon|flag|commons|symbol|logo_only|svg|wikia|imdb/i.test(f));
+      if (named.length) return [lang, named[0].replace(/^Ficheiro:|^Datei:|^Fichier:|^Archivo:/, '')];
+      if (arts.length) return [lang, arts[0].replace(/^Ficheiro:|^Datei:|^Fichier:|^Archivo:/, '')];
+    } catch (e) { /* next lang */ }
+  }
+  return null;
+}
+
 async function pickFallback(title) {
   for (const [lang, article] of (FALLBACK_ARTICLES[title] || [])) {
     const files = await listFiles(lang, article);
-    const arts = files.filter(f => /\.(jpe?g|png)$/i.test(f));
+    const arts = files.filter(f => /\.(jpe?g|png|jpeg)$/i.test(f));
     const named = arts.filter(f => PICK_WORDS.test(f) && !/skidmore|headshot|cropped|icon|flag|commons|symbol/i.test(f));
     if (named.length) return named[0].replace(/^Ficheiro:|^Datei:|^Fichier:|^Archivo:/, '');
     if (arts.length) return arts[0].replace(/^Ficheiro:|^Datei:|^Fichier:|^Archivo:/, '');
   }
-  return null;
+  const result = await searchWikipedia(title);
+  return result ? result[1] : null;
 }
 
 async function downloadPoster(lang, filename) {
@@ -179,12 +250,16 @@ async function main() {
 
     if (!filename) {
       try {
-        filename = await pickFallback(t.title);
-        if (filename) {
-          const guess = await listFiles('en', filename.split('.')[0]);
-          lang = 'en';
-          if (t.title === 'Loki') lang = 'en';
-          if (t.title === 'Sex Education' && !guess.length) lang = 'en';
+        for (const [fl, article] of (FALLBACK_ARTICLES[t.title] || [])) {
+          const files = await listFiles(fl, article);
+          const arts = files.filter(f => /\.(jpe?g|png|jpeg)$/i.test(f));
+          const named = arts.filter(f => PICK_WORDS.test(f) && !/skidmore|headshot|cropped|icon|flag|commons|symbol/i.test(f));
+          if (named.length) { filename = named[0]; lang = fl; break; }
+          if (arts.length) { filename = arts[0]; lang = fl; break; }
+        }
+        if (!filename) {
+          const result = await searchWikipedia(t.title);
+          if (result) { lang = result[0]; filename = result[1]; }
         }
       } catch (e) { /* segue */ }
     }
