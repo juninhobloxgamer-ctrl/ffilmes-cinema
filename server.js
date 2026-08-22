@@ -4,7 +4,12 @@ const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const path = require('path');
 
-require('./database'); // garante que o banco/tabelas existam
+const db = require('./database'); // garante que o banco/tabelas existam
+
+if (db.prepare('SELECT COUNT(*) as n FROM titles').get().n === 0) {
+  console.log('Banco vazio, rodando seed...');
+  require('./seed');
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
